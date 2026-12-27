@@ -9,6 +9,23 @@
     "file": "./posts/first-post.md"
   },
   {
+    "title": "Project - Secure Network",
+    "date": "2025-01-17",
+    "read": "7 min",
+    "description": "VLAN, router-on-a-stick, HSRP failover, EtherChannel (LACP) and firewall in GNS3.",
+    "tags": [
+      "project",
+      "network",
+      "vlan",
+      "hsrp",
+      "etherchannel",
+      "router-on-a-stick",
+      "gns3"
+    ],
+    "slug": "proj-net-con",
+    "file": "./posts/proj-net-con.md"
+  },
+  {
     "title": "How to Steal Someone Else's Wi-Fi",
     "date": "2025-08-19",
     "read": "10 min",
@@ -25,6 +42,15 @@
     "tags": ["security", "client", "hacking"],
     "slug": "hack-someone",
     "file": "./posts/how-to-hack-someone.md"
+  },
+  {
+    "title": "Project - NetMon (FYP)",
+    "date": "2025-12-25",
+    "read": "7 min",
+    "description": "Scapy packet capture, ARP host discovery and rule-based detection of basic attacks.",
+    "tags": ["project", "blue", "python", "scapy", "network", "fyp"],
+    "slug": "proj-netmon",
+    "file": "./posts/proj-netmon.md"
   },
   {
     "title": "VulnHub - DC: 1 (Write-Up)",
@@ -232,5 +258,22 @@
     "tags": ["tryhackme", "ctf", "red", "hacking", "boot2root", "easy", "star"],
     "slug": "thm-anonforce",
     "file": "./posts/thm-anonforce.md"
+  },
+  {
+    "title": "Project - Operation Sentinel Cell",
+    "date": "2026-12-18",
+    "read": "8 min",
+    "description": "Disguised Conpot S7 PLC honeypot, custom Wazuh rules and egress firewall containment.",
+    "tags": [
+      "project",
+      "blue",
+      "ot",
+      "honeypot",
+      "wazuh",
+      "conpot",
+      "firewall"
+    ],
+    "slug": "proj-sentinel-cell",
+    "file": "./posts/proj-sentinel-cell.md"
   }
 ]
