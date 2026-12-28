@@ -320,7 +320,7 @@ nav {
   --nav-space: 70px;
   /* Photo width: 28.5% of the screen, at least 438px (28.5% of a 1536px
      screen), but small enough to stay clear of the nav on short screens.
-     966 x 1208 is the size of syahir.png */
+     966 x 1208 is the size of syahir.webp */
   --photo-width: min(
     clamp(438px, 28.5vw, 693px),
     calc((88vh - var(--nav-space)) * 966 / 1208)
