@@ -6,7 +6,7 @@
     "description": "Introduction to my blog posts and a little bit about me :D",
     "tags": ["intro", "first"],
     "slug": "first-post",
-    "file": "./posts/first-post.md"
+    "file": "./posts/pers-first-post.md"
   },
   {
     "title": "Project - Secure Network",
@@ -32,7 +32,7 @@
     "description": "An outdated guide on Wi-Fi security and vulnerabilities.",
     "tags": ["security", "wifi", "hacking", "cracking", "WEP", "WPA", "WPS"],
     "slug": "steal-wifi",
-    "file": "./posts/how-to-steal-wifi.md"
+    "file": "./posts/pers-how-to-steal-wifi.md"
   },
   {
     "title": "3 Ways of How to Hack Someone",
@@ -41,7 +41,7 @@
     "description": "A guide on Client-Side hacking using backdoor, phishing and man-in-the-middle attack.",
     "tags": ["security", "client", "hacking"],
     "slug": "hack-someone",
-    "file": "./posts/how-to-hack-someone.md"
+    "file": "./posts/pers-how-to-hack-someone.md"
   },
   {
     "title": "Project - NetMon (FYP)",

@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.149.56
 sudo nmap -sCV -p 22,80 10.49.149.56
 ```
 
-![Nmap Output](./img/thm-dreaming/Nmap-output.png)
+![Nmap Output](./img/thm-dreaming/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -44,7 +44,7 @@ Next, I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate d
 gobuster dir -u 10.49.149.56 -w /usr/share/wordlists/dirb/big.txt -t 100
 ```
 
-![Gobuster Output](./img/thm-dreaming/gobuster-output.png)
+![Gobuster Output](./img/thm-dreaming/gobuster-output.webp)
 
 I found `/app`, and inside it I accessed `pluck-4.7.13/`.
 
@@ -58,15 +58,15 @@ From here, I noticed it's running Pluck CMS version 4.7.13.
 
 I clicked the `admin` hyperlink and got redirected to a login page.
 
-![Dreaming: Login](./img/thm-dreaming/web-login.png)
+![Dreaming: Login](./img/thm-dreaming/web-login.webp)
 
 I tried `password` as the password and fortunately it worked.
 
-![Dreaming: Pluck](./img/thm-dreaming/web-pluck.png)
+![Dreaming: Pluck](./img/thm-dreaming/web-pluck.webp)
 
 Inside, there is a file upload feature. However, uploaded `.php` files get renamed to `.txt`, so direct upload RCE was not possible.
 
-![Uploaded File](./img/thm-dreaming/uploaded-file.png)
+![Uploaded File](./img/thm-dreaming/uploaded-file.webp)
 
 I then searched for `pluck 4.7.13 exploit db` and found [Pluck CMS 4.7.13 - File Upload Remote Code Execution (Authenticated)](https://www.exploit-db.com/exploits/49909).
 
@@ -158,7 +158,7 @@ cd /home/lucien
 cat lucien_flag.txt
 ```
 
-![Lucien Flag](./img/thm-dreaming/lucien-flag.png)
+![Lucien Flag](./img/thm-dreaming/lucien-flag.webp)
 
 ---
 
@@ -265,7 +265,7 @@ cd /home/death
 cat death_flag.txt
 ```
 
-![Death Flag](./img/thm-dreaming/death-flag.png)
+![Death Flag](./img/thm-dreaming/death-flag.webp)
 
 ---
 
@@ -322,7 +322,7 @@ cd /home/morpheus
 cat morpheus_flag.txt
 ```
 
-![Morpheus Flag](./img/thm-dreaming/morpheus-flag.png)
+![Morpheus Flag](./img/thm-dreaming/morpheus-flag.webp)
 
 Bomba! Settleee.
 

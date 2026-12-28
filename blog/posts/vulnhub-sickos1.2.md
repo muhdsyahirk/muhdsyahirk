@@ -33,7 +33,7 @@ nmap -sS 192.168.11.140
 sudo nmap -sCV -p 22,80 192.168.11.140
 ```
 
-![Nmap Output](./img/vulnhub-sickos1.2/Nmap-output.png)
+![Nmap Output](./img/vulnhub-sickos1.2/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -43,7 +43,7 @@ From the scan result, I noticed that:
 
 I then browsed the site.
 
-![SickOs 1.2: Website](./img/vulnhub-sickos1.2/web.png)
+![SickOs 1.2: Website](./img/vulnhub-sickos1.2/web.webp)
 
 I also inspected the source code, but there was nothing useful there.
 
@@ -60,11 +60,11 @@ gobuster dir -u http://192.168.11.140 -w /usr/share/wordlists/dirb/common.txt
 - dir → Enumerate directories.
 - -w → Wordlist.
 
-![Gobuster Output](./img/vulnhub-sickos1.2/Gobuster-output.png)
+![Gobuster Output](./img/vulnhub-sickos1.2/Gobuster-output.webp)
 
 From the result, I found the `/test` directory. I then accessed the `/test` directory.
 
-![SickOs 1.2: Website Test](./img/vulnhub-sickos1.2/web-test.png)
+![SickOs 1.2: Website Test](./img/vulnhub-sickos1.2/web-test.webp)
 
 I still didn't find anything useful here.
 
@@ -76,7 +76,7 @@ curl -v -X OPTIONS http://192.168.11.140/test
 
 - -X OPTIONS → Sends an HTTP OPTIONS request to check allowed methods.
 
-![Curl Output](./img/vulnhub-sickos1.2/curl-output.png)
+![Curl Output](./img/vulnhub-sickos1.2/curl-output.webp)
 
 The response showed that `PUT` is allowed. This can be used to upload files.
 
@@ -100,7 +100,7 @@ After uploading, I tested it in the browser.
 http://192.168.11.140/test/shell.php?c=whoami
 ```
 
-![Simple PHP Shell Output](./img/vulnhub-sickos1.2/shell.png)
+![Simple PHP Shell Output](./img/vulnhub-sickos1.2/shell.webp)
 
 Since it worked, I then set up a Python reverse shell using this [cheat sheet](https://pentestmonkey.net/cheat-sheet/shells/reverse-shell-cheat-sheet).
 
@@ -124,7 +124,7 @@ After getting the shell, I made it interactive TTY.
 python -c 'import pty;pty.spawn("/bin/bash")'
 ```
 
-![Reverse Shell Output](./img/vulnhub-sickos1.2/rev-shell.png)
+![Reverse Shell Output](./img/vulnhub-sickos1.2/rev-shell.webp)
 
 ---
 
@@ -146,7 +146,7 @@ cd /etc
 cat crontab
 ```
 
-![Crontab Output](./img/vulnhub-sickos1.2/crontab.png)
+![Crontab Output](./img/vulnhub-sickos1.2/crontab.webp)
 
 The crontab showed that scripts inside `/etc/cron.daily` are executed as root.
 
@@ -166,7 +166,7 @@ Then I checked its version:
 chkrootkit -V
 ```
 
-![Cron Enum](./img/vulnhub-sickos1.2/cron-enum.png)
+![Cron Enum](./img/vulnhub-sickos1.2/cron-enum.webp)
 
 The version was 0.49.
 
@@ -197,7 +197,7 @@ ls
 cat 7d03aaa2bf93d80040f3f22ec6ad9d5a.txt
 ```
 
-![Flag](./img/vulnhub-sickos1.2/flag.png)
+![Flag](./img/vulnhub-sickos1.2/flag.webp)
 
 Bomba! Settleee.
 

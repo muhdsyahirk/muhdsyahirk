@@ -33,7 +33,7 @@ nmap -sS 10.0.2.4
 sudo nmap -sCV -p 80 10.0.2.4
 ```
 
-![Nmap Output](./img/vulnhub-dc3/Nmap-output.png)
+![Nmap Output](./img/vulnhub-dc3/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -41,7 +41,7 @@ From the scan result, I noticed that:
 
 Then as usual, I browsed the site.
 
-![DC 3: Website](./img/vulnhub-dc3/web.png)
+![DC 3: Website](./img/vulnhub-dc3/web.webp)
 
 I inspected the source code and I found out that this site is running on **Joomla**.
 
@@ -55,7 +55,7 @@ Since the site is running Joomla, I used [**Joomscan**](https://www.kali.org/too
 joomscan -url http://10.0.2.4
 ```
 
-![Joomscan Output](./img/vulnhub-dc3/Joomscan-output.png)
+![Joomscan Output](./img/vulnhub-dc3/Joomscan-output.webp)
 
 From the result, I discovered:
 
@@ -64,7 +64,7 @@ From the result, I discovered:
 
 I then accessed `/administrator/`:
 
-![DC 3: Admin Page](./img/vulnhub-dc3/web-admin.png)
+![DC 3: Admin Page](./img/vulnhub-dc3/web-admin.webp)
 
 I tried using default credentials like `admin:admin`, but they didn't work.
 
@@ -82,7 +82,7 @@ sqlmap -u "http://10.0.2.4/index.php?option=com_fields&view=fields&layout=modal&
 
 - --dbs → Enumerate available databases.
 
-![Databases](./img/vulnhub-dc3/db-db.png)
+![Databases](./img/vulnhub-dc3/db-db.webp)
 
 From the output, the most interesting one was `joomladb`.
 
@@ -95,7 +95,7 @@ sqlmap -u "http://10.0.2.4/index.php?option=com_fields&view=fields&layout=modal&
 - -D → Specify database (joomladb) to enumerate.
 - --tables → Enumerate available tables.
 
-![JoomlaDB Tables](./img/vulnhub-dc3/db-table.png)
+![JoomlaDB Tables](./img/vulnhub-dc3/db-table.webp)
 
 As shown here, the most interesting one was `users`.
 
@@ -118,7 +118,7 @@ sqlmap -u "http://10.0.2.4/index.php?option=com_fields&view=fields&layout=modal&
 
 - -C → Specify columns (email, username, password) to enumerate.
 
-![JoomlaDB Users Email, Username, Password](./img/vulnhub-dc3/db-cred.png)
+![JoomlaDB Users Email, Username, Password](./img/vulnhub-dc3/db-cred.webp)
 
 From this, I retrieved the admin's hashed password.
 
@@ -137,7 +137,7 @@ hashcat -m 3200 -a 0 '$2y$10$DpfpYjADpejngxNh9GnmCeyIHCWpL97CVRnGeZsVJwR0kWFlfB1
 - -m 3200 → Hash type (bcrypt, Blowfish Unix).
 - -a 0 → Straight attack mode.
 
-![Hashcat Output](./img/vulnhub-dc3/Hashcat-output.png)
+![Hashcat Output](./img/vulnhub-dc3/Hashcat-output.webp)
 
 Then I got the password which is 'snoopy'.
 
@@ -147,7 +147,7 @@ Then I got the password which is 'snoopy'.
 
 I logged in to `/administrator/` page.
 
-![DC 3: Admin Logged In](./img/vulnhub-dc3/web-admin-login.png)
+![DC 3: Admin Logged In](./img/vulnhub-dc3/web-admin-login.webp)
 
 After loggin in, I needed a way to get a reverse shell. I navigated to Extensions → Templates → Templates → Beez3 and I noticed that I could edit template files and preview them. That means I can inject malicious PHP code.
 
@@ -161,11 +161,11 @@ nc -lvp 4418
 
 Then I pasted the reverse shell code into `index.php` of the Beez3 template and clicked 'Template Preview'.
 
-![Beez3 index.php](./img/vulnhub-dc3/Beez3-index-php.png)
+![Beez3 index.php](./img/vulnhub-dc3/Beez3-index-php.webp)
 
 Then I got the reverse shell.
 
-![Reverse Shell](./img/vulnhub-dc3/rev-shell.png)
+![Reverse Shell](./img/vulnhub-dc3/rev-shell.webp)
 
 ---
 
@@ -179,7 +179,7 @@ I checked the OS version.
 cat /etc/os-release
 ```
 
-![OS-Release](./img/vulnhub-dc3/os-release.png)
+![OS-Release](./img/vulnhub-dc3/os-release.webp)
 
 The system was running an older Ubuntu version.
 
@@ -198,7 +198,7 @@ unzip 39772.zip
 cd 39772
 ```
 
-![39772](./img/vulnhub-dc3/39772.png)
+![39772](./img/vulnhub-dc3/39772.webp)
 
 Inside `39772`, there was `exploit.tar`.
 
@@ -206,7 +206,7 @@ Inside `39772`, there was `exploit.tar`.
 tar -xvf exploit.tar
 ```
 
-![Export exploit.tar](./img/vulnhub-dc3/exploit-tar.png)
+![Export exploit.tar](./img/vulnhub-dc3/exploit-tar.webp)
 
 Then I navigated into the extracted directory and ran these two commands as stated in Exploit-DB link above:
 
@@ -216,7 +216,7 @@ cd ebpf_mapfd_doubleput_exploit
 ./doubleput
 ```
 
-![Root](./img/vulnhub-dc3/root.png)
+![Root](./img/vulnhub-dc3/root.webp)
 
 I then retrieved the flag.
 
@@ -225,7 +225,7 @@ cd /root
 cat the-flag.txt
 ```
 
-![Flag](./img/vulnhub-dc3/flag.png)
+![Flag](./img/vulnhub-dc3/flag.webp)
 
 Bomba! Settleee.
 

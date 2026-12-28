@@ -33,7 +33,7 @@ nmap -sS 192.168.11.140
 sudo nmap -sCV -p 21,22,80 192.168.11.140
 ```
 
-![Nmap Output](./img/vulnhub-troll1/Nmap-output.png)
+![Nmap Output](./img/vulnhub-troll1/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -43,7 +43,7 @@ From the scan result, I noticed that:
 
 Then as usual, I browsed the site first.
 
-![Troll 1: Website](./img/vulnhub-troll1/web.png)
+![Troll 1: Website](./img/vulnhub-troll1/web.webp)
 
 I also inspected the source code, but there was nothing useful there.
 
@@ -60,7 +60,7 @@ Disallow: /secret
 
 Then I navigated to `/secret`.
 
-![Troll 1: Web Secret](./img/vulnhub-troll1/web-secret.png)
+![Troll 1: Web Secret](./img/vulnhub-troll1/web-secret.webp)
 
 I also inspected the source code there, but still nothing useful.
 
@@ -70,7 +70,7 @@ Next, I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to further enu
 gobuster dir -u http://192.168.11.140 -w /usr/share/wordlists/dirb/common.txt
 ```
 
-![Gobuster Output](./img/vulnhub-troll1/Gobuster-output.png)
+![Gobuster Output](./img/vulnhub-troll1/Gobuster-output.webp)
 
 I had visited all of it already. At this point, I decided to enumerate other services.
 
@@ -87,7 +87,7 @@ anonymous
 ls
 ```
 
-![FTP](./img/vulnhub-troll1/ftp.png)
+![FTP](./img/vulnhub-troll1/ftp.webp)
 
 Inside, I found a file named `lol.pcap`, so I downloaded it.
 
@@ -95,15 +95,15 @@ Inside, I found a file named `lol.pcap`, so I downloaded it.
 get lol.pcap
 ```
 
-![lol.pcap Download](./img/vulnhub-troll1/pcap-downl.png)
+![lol.pcap Download](./img/vulnhub-troll1/pcap-downl.webp)
 
 I opened the `.pcap` file in [**Wireshark**](https://www.kali.org/tools/wireshark/) and followed a TCP stream.
 
-![lol.pcap - 1](./img/vulnhub-troll1/pcap-1.png)
+![lol.pcap - 1](./img/vulnhub-troll1/pcap-1.webp)
 
 In here, I saw a `secret_stuff.txt` has been deleted.
 
-![lol.pcap - 2](./img/vulnhub-troll1/pcap-2.png)
+![lol.pcap - 2](./img/vulnhub-troll1/pcap-2.webp)
 
 I also found this text. I noticed the word 'dir', which suggests that it might refer to a directory.
 
@@ -171,7 +171,7 @@ Since I had already accessed FTP and there was no web login page, I decided to b
 hydra -v -V -L user.txt -p "Good_job_:)" ssh://192.168.11.140
 ```
 
-![Hydra - Failed 1](./img/vulnhub-troll1/Hydra-f1.png)
+![Hydra - Failed 1](./img/vulnhub-troll1/Hydra-f1.webp)
 
 It failed.
 
@@ -181,7 +181,7 @@ Then I tried using the same list for both username and password.
 hydra -v -V -L user.txt -P user.txt ssh://192.168.11.140
 ```
 
-![Hydra Failed 2](./img/vulnhub-troll1/Hydra-f2.png)
+![Hydra Failed 2](./img/vulnhub-troll1/Hydra-f2.webp)
 
 It failed again and I got temporarily blocked from SSH.
 
@@ -191,7 +191,7 @@ Then I reconsidered the directory name which is `this_folder_contains_the_passwo
 hydra -v -V -L user.txt -p "Pass.txt" ssh://192.168.11.140
 ```
 
-![Hydra - Success](./img/vulnhub-troll1/Hydra-s.png)
+![Hydra - Success](./img/vulnhub-troll1/Hydra-s.webp)
 
 ---
 
@@ -215,7 +215,7 @@ find / -perm -0002 -type f -xdev 2>/dev/null
 - -0002 → World-writable.
 - -xdev → Stay within the current filesystem.
 
-![Find Results](./img/vulnhub-troll1/find-res.png)
+![Find Results](./img/vulnhub-troll1/find-res.webp)
 
 I checked `cronlog`:
 
@@ -235,7 +235,7 @@ Then I checked `cleaner.py`:
 cat /lib/log/cleaner.py
 ```
 
-![cleaner.py Output](./img/vulnhub-troll1/erm.png)
+![cleaner.py Output](./img/vulnhub-troll1/erm.webp)
 
 It just deletes everything in `/tmp`.
 
@@ -259,7 +259,7 @@ After waiting about 2 minutes for cron to execute it, I ran:
 
 Then I retrieved the flag.
 
-![Flag](./img/vulnhub-troll1/flag.png)
+![Flag](./img/vulnhub-troll1/flag.webp)
 
 ---
 

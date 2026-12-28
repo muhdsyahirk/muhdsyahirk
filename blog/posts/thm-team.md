@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.133.85
 sudo nmap -sCV -p 21,22,80 10.49.133.85
 ```
 
-![Nmap Output](./img/thm-team/Nmap-output.png)
+![Nmap Output](./img/thm-team/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -47,7 +47,7 @@ So I appended this in my `/etc/hosts`:
 10.49.133.85 team.thm
 ```
 
-![Team: Website](./img/thm-team/web.png)
+![Team: Website](./img/thm-team/web.webp)
 
 After accessing `team.thm`, I didn't find anything interesting in the page or source code.
 
@@ -61,7 +61,7 @@ Next, I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate d
 gobuster dir -u http://team.thm/ -w /usr/share/wordlists/dirb/big.txt -t 100
 ```
 
-![Gobuster Output](./img/thm-team/gobuster-output.png)
+![Gobuster Output](./img/thm-team/gobuster-output.webp)
 
 I accessed the `robots.txt` and saw this:
 
@@ -89,7 +89,7 @@ script.txt           (Status: 200) [Size: 597]
 
 I accessed `team.thm/scripts/script.txt`:
 
-![script.txt](./img/thm-team/script-txt.png)
+![script.txt](./img/thm-team/script-txt.webp)
 
 Nothing obvious stood out at first.
 
@@ -101,7 +101,7 @@ However, the last line caught my attention:
 
 So I tried changing the extension to `script.old`, and a file was downloaded.
 
-![script.old](./img/thm-team/script-old.png)
+![script.old](./img/thm-team/script-old.webp)
 
 I successfully retrieved FTP credentials.
 
@@ -134,7 +134,7 @@ I downloaded the file:
 get New_site.txt
 ```
 
-![New_site.txt](./img/thm-team/new-site-txt.png)
+![New_site.txt](./img/thm-team/new-site-txt.webp)
 
 It's referencing to a subdomain, so I added `dev.team.thm` in the `/etc/hosts` file.
 
@@ -148,17 +148,17 @@ However, clicking a link brought me to a page that looked vulnerable to LFI.
 
 I tested it and confirmed that LFI works.
 
-![LFI](./img/thm-team/lfi.png)
+![LFI](./img/thm-team/lfi.webp)
 
 I saw user 'Dale' and 'Gyles' here.
 
 Then I started [**Burpsuite**](https://www.kali.org/tools/burpsuite/), sent the intercepted traffic to Intruder, added a payload placeholder after `page=`, and used `seclists/Fuzzing/LFI/LFI-gracefulsecurity-linux.txt` as the LFI wordlist.
 
-![Burp](./img/thm-team/burp.png)
+![Burp](./img/thm-team/burp.webp)
 
 After a while, I discovered the `id_rsa` for user Dale.
 
-![dale id_rsa](./img/thm-team/id-rsa.png)
+![dale id_rsa](./img/thm-team/id-rsa.webp)
 
 ---
 
@@ -173,7 +173,7 @@ ssh -i id_rsa dale@10.49.174.204
 
 And I found the **user flag**.
 
-![User Flag](./img/thm-team/user-flag.png)
+![User Flag](./img/thm-team/user-flag.webp)
 
 ---
 
@@ -296,7 +296,7 @@ cd /root
 cat root.txt
 ```
 
-![Root Flag](./img/thm-team/root-flag.png)
+![Root Flag](./img/thm-team/root-flag.webp)
 
 Bomba! Settleee.
 

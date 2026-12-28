@@ -25,7 +25,7 @@ nmap -sS 10.48.152.145
 sudo nmap -sCV -p 21,80,2222 10.48.152.145
 ```
 
-![Nmap Output](./img/thm-simplectf/Nmap-output.png)
+![Nmap Output](./img/thm-simplectf/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -35,7 +35,7 @@ From the scan result, I noticed that:
 
 As usual, I always browsed the site first.
 
-![Simple CTF: Website](./img/thm-simplectf/web.png)
+![Simple CTF: Website](./img/thm-simplectf/web.webp)
 
 I inspected the source code as well but I didn't find anything interesting.
 
@@ -49,7 +49,7 @@ I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate the sit
 gobuster dir -u http://10.48.152.145 -w /usr/share/wordlists/dirb/common.txt
 ```
 
-![Gobuster Output](./img/thm-simplectf/gobuster-output.png)
+![Gobuster Output](./img/thm-simplectf/gobuster-output.webp)
 
 Then I accessed the `robots.txt`.
 
@@ -95,7 +95,7 @@ python 46635.py -u http://10.48.152.145/simple -w /usr/share/wordlists/rockyou.t
 
 The script performed SQL injection to extract the admin hash and then cracked it using `rockyou.txt`.
 
-![Exploit Output](./img/thm-simplectf/46635-output.png)
+![Exploit Output](./img/thm-simplectf/46635-output.webp)
 
 ---
 
@@ -110,7 +110,7 @@ secret
 
 Anddd I found the **user flag**.
 
-![User Flag](./img/thm-simplectf/user-flag.png)
+![User Flag](./img/thm-simplectf/user-flag.webp)
 
 Then as usual, I performed my post-exploitation checklist.
 
@@ -148,7 +148,7 @@ cd /root
 cat root.txt
 ```
 
-![Root Flag](./img/thm-simplectf/root-flag.png)
+![Root Flag](./img/thm-simplectf/root-flag.webp)
 
 Bomba! Settleee.
 

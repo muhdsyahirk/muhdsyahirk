@@ -22,7 +22,7 @@ First, I use [**Netdiscover**](https://www.kali.org/tools/netdiscover/) to ident
 sudo netdiscover -i eth0 -r 192.168.11.0/24
 ```
 
-![Netdiscover Output](./img/vulnhub-dc1/Netdiscover-output.png)
+![Netdiscover Output](./img/vulnhub-dc1/Netdiscover-output.webp)
 
 In my case, DC-1 IP address is **192.168.11.140**.
 
@@ -37,11 +37,11 @@ sudo nmap -sCV 192.168.11.140
 - -sC → Run default scripts.
 - -sV → Service version detection.
 
-![Nmap Output](./img/vulnhub-dc1/Nmap-output.png)
+![Nmap Output](./img/vulnhub-dc1/Nmap-output.webp)
 
 From this results, I noticed that HTTP server is running. So i opened the IP address in the browser.
 
-![DC: 1 Website](./img/vulnhub-dc1/DC1-site.png)
+![DC: 1 Website](./img/vulnhub-dc1/DC1-site.webp)
 
 After accessing the site, I tried brute forcing login credentials using common usernames and passwords, but nothing worked.
 
@@ -53,7 +53,7 @@ From the scan results, I also saw ‘http-generator: Drupal 7’. This is import
 
 Since the website is running [**Drupal 7**](https://www.drupal.org/about/drupal-7), I searched for known exploits.
 
-![Drupal 7 Exploit](./img/vulnhub-dc1/Drupal7-exploit.png)
+![Drupal 7 Exploit](./img/vulnhub-dc1/Drupal7-exploit.webp)
 
 I found a well-known vulnerability called [**Drupalgeddon**](https://www.drupal.org/project/drupalgeddon). This exploit allows Remote Code Execution (RCE) on vulnerable Drupal versions.
 
@@ -68,7 +68,7 @@ msfconsole
 search Drupalgeddon
 ```
 
-![Drupalgeddon](./img/vulnhub-dc1/Drupalgeddon.png)
+![Drupalgeddon](./img/vulnhub-dc1/Drupalgeddon.webp)
 
 As shown here, this module works for Drupal version 7.x until 8.x.
 
@@ -99,11 +99,11 @@ This makes the shell more stable and usable.
 
 ## Flag 1
 
-![List Result](./img/vulnhub-dc1/ls-f1.png)
+![List Result](./img/vulnhub-dc1/ls-f1.webp)
 
 After listing the files, I found the **first flag**:
 
-![Flag 1](./img/vulnhub-dc1/flag1.png)
+![Flag 1](./img/vulnhub-dc1/flag1.webp)
 
 CMS is basically a web application that allows people to manage website content without building everything from scratch.
 
@@ -132,7 +132,7 @@ cat settings.php
 
 I found the **second flag**:
 
-![Flag 2](./img/vulnhub-dc1/flag2.png)
+![Flag 2](./img/vulnhub-dc1/flag2.webp)
 
 Under the flag, I saw:
 
@@ -159,7 +159,7 @@ List databases:
 show databases;
 ```
 
-![Database List](./img/vulnhub-dc1/database-list.png)
+![Database List](./img/vulnhub-dc1/database-list.webp)
 
 Select Drupal database and list the tables:
 
@@ -168,7 +168,7 @@ use drupaldb;
 show tables;
 ```
 
-![Table List](./img/vulnhub-dc1/table-list.png)
+![Table List](./img/vulnhub-dc1/table-list.webp)
 
 I noticed a table named ‘users’. It usually stores login credentials.
 
@@ -178,7 +178,7 @@ Retrieve user data:
 select * from users;
 ```
 
-![User Data](./img/vulnhub-dc1/user-data.png)
+![User Data](./img/vulnhub-dc1/user-data.webp)
 
 The password starts with `$S$`. This indicates a Drupal 7 hash.
 
@@ -201,11 +201,11 @@ I got ‘53cr3t’ as the password. I then logged into the site using admin acco
 
 Inside it, I found the **third flag**:
 
-![Admin Dashboard](./img/vulnhub-dc1/admin-dashb.png)
+![Admin Dashboard](./img/vulnhub-dc1/admin-dashb.webp)
 
 The content:
 
-![Flag 3](./img/vulnhub-dc1/flag3.png)
+![Flag 3](./img/vulnhub-dc1/flag3.webp)
 
 Hints:
 
@@ -230,7 +230,7 @@ find / -perm -4000 2>/dev/null
 - -perm -4000 → Find files with permission 4000 (SUID).
 - 2>/dev/null → Dump errors in BLACK HOLE (hide permission errors).
 
-![SUID Files](./img/vulnhub-dc1/SUID-files.png)
+![SUID Files](./img/vulnhub-dc1/SUID-files.webp)
 
 As shown here, `/usr/bin/find` has the SUID bit set, which allows it to run with root privileges.
 
@@ -246,7 +246,7 @@ find . -exec /bin/sh \; -quit
 - ; → Marks end of the exec command (\ is for escaping ;).
 - -quit → Stops after first execution.
 
-![Privilege Escalated](./img/vulnhub-dc1/Priv-Esc.png)
+![Privilege Escalated](./img/vulnhub-dc1/Priv-Esc.webp)
 
 Accessing the `shadow` file:
 
@@ -254,7 +254,7 @@ Accessing the `shadow` file:
 cat /etc/shadow
 ```
 
-![Shadow File](./img/vulnhub-dc1/shadow-file.png)
+![Shadow File](./img/vulnhub-dc1/shadow-file.webp)
 
 This file contains password hashes.
 
@@ -264,7 +264,7 @@ I also checked `/etc/passwd`:
 cat /etc/passwd
 ```
 
-![Passwd File](./img/vulnhub-dc1/passwd-file.png)
+![Passwd File](./img/vulnhub-dc1/passwd-file.webp)
 
 I saw that flag4 is stored in `/home`.
 
@@ -275,7 +275,7 @@ cat flag4.txt
 
 Then I found the **fourth flag**:
 
-![Flag 4](./img/vulnhub-dc1/flag4.png)
+![Flag 4](./img/vulnhub-dc1/flag4.webp)
 
 This flag hints that the **final flag** is stored in root directory.
 
@@ -285,7 +285,7 @@ ls
 cat thefinalflag.txt
 ```
 
-![Final Flag](./img/vulnhub-dc1/finalflag.png)
+![Final Flag](./img/vulnhub-dc1/finalflag.webp)
 
 Bomba! Settleee.
 

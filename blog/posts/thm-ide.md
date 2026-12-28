@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.146.58
 sudo nmap -sCV -p 21,22,80,62337 10.49.146.58 -oN nmap.txt
 ```
 
-![Nmap Output](./img/thm-ide/Nmap-output.png)
+![Nmap Output](./img/thm-ide/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -42,7 +42,7 @@ As usual, I checked the site first on port 80. However, it was just the default 
 
 I then browsed the site on port 62337 and found a login page.
 
-![IDE: Website](./img/thm-ide/web.png)
+![IDE: Website](./img/thm-ide/web.webp)
 
 I tried default credentials such as `admin:admin`, but they didn't work.
 
@@ -64,7 +64,7 @@ Then I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate di
 gobuster dir -u http://10.49.146.58:62337 -w /usr/share/wordlists/dirb/big.txt -t 100
 ```
 
-![Gobuster Output](./img/thm-ide/gobuster-output.png)
+![Gobuster Output](./img/thm-ide/gobuster-output.webp)
 
 Unfortunately, I didn't find anything interesting.
 
@@ -107,7 +107,7 @@ So I went back to the site and successfully logged in as `john:password`.
 
 Inside the site:
 
-![IDE: Website Inside](./img/thm-ide/web-in.png)
+![IDE: Website Inside](./img/thm-ide/web-in.webp)
 
 There's nothing much here I think.
 
@@ -151,7 +151,7 @@ I tried to switch to drac using this credential and it worked.
 
 I then retrieved the **user flag**.
 
-![User Flag](./img/thm-ide/user-flag.png)
+![User Flag](./img/thm-ide/user-flag.webp)
 
 ---
 
@@ -172,7 +172,7 @@ This means drac is allowed to restart the `vsftpd` service as root.
 
 I tried to run it and noticed that it uses the `vsftpd.service` file.
 
-![vsftpd restart](./img/thm-ide/vsftpd.png)
+![vsftpd restart](./img/thm-ide/vsftpd.webp)
 
 I then tried to locate the file:
 
@@ -222,7 +222,7 @@ I successfully became root.
 
 I then navigated to `/root` and retrieved the **root flag**.
 
-![Root Flag](./img/thm-ide/root-flag.png)
+![Root Flag](./img/thm-ide/root-flag.webp)
 
 Bomba! Settleee.
 

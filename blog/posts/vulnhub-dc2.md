@@ -22,7 +22,7 @@ As usual, I used [**Netdiscover**](https://www.kali.org/tools/netdiscover/) to i
 sudo netdiscover -i eth0 -r 192.168.11.0/24
 ```
 
-![Netdiscover Output](./img/vulnhub-dc2/Netdiscover-output.png)
+![Netdiscover Output](./img/vulnhub-dc2/Netdiscover-output.webp)
 
 In my case, DC-2 IP address is **192.168.11.141**.
 
@@ -38,7 +38,7 @@ sudo nmap -p- -sCV 192.168.11.141
 - -sC → Run default scripts.
 - -sV → Service version detection.
 
-![Nmap Output](./img/vulnhub-dc2/Nmap-output.png)
+![Nmap Output](./img/vulnhub-dc2/Nmap-output.webp)
 
 From the scan results, I noticed HTTP service and SSH running on a non-standard port.
 
@@ -48,7 +48,7 @@ From the scan results, I noticed HTTP service and SSH running on a non-standard 
 
 Since HTTP was running, I opened it in the browser.
 
-![DC: 2 Website Error](./img/vulnhub-dc2/DC2-site-error.png)
+![DC: 2 Website Error](./img/vulnhub-dc2/DC2-site-error.webp)
 
 The page did not load properly using DC-2 IP address. This suggests that the web server uses **virtual hosting**, meaning it expects a specific domain name instead of direct IP access.
 
@@ -58,11 +58,11 @@ So I added the domain into /etc/hosts.
 sudo nano /etc/hosts
 ```
 
-![/etc/hosts](./img/vulnhub-dc2/etc-hosts.png)
+![/etc/hosts](./img/vulnhub-dc2/etc-hosts.webp)
 
 After that, the site loaded properly. I noticed the website is running **WordPress**, and after playing around with it, I found the **first flag**.
 
-![Flag 1](./img/vulnhub-dc2/flag1.png)
+![Flag 1](./img/vulnhub-dc2/flag1.webp)
 
 This flag means that we need to use `CeWL` to generate a custom password wordlist since it’s stated there “Your usual wordlists probably won’t work”.
 
@@ -76,7 +76,7 @@ To gather more information about the site, I used [**Nikto**](https://www.kali.o
 nikto --host http://dc-2
 ```
 
-![Nikto Output](./img/vulnhub-dc2/Nikto-output.png)
+![Nikto Output](./img/vulnhub-dc2/Nikto-output.webp)
 
 I found the login page: `dc-2/wp-login.php`.
 
@@ -88,7 +88,7 @@ wpscan --url http://dc-2 -e u
 
 - -e u → Scan the users.
 
-![WPScan Output](./img/vulnhub-dc2/WPScan-output.png)
+![WPScan Output](./img/vulnhub-dc2/WPScan-output.webp)
 
 I saved these usernames (admin, jerry and tom) into `user.txt`.
 
@@ -102,7 +102,7 @@ cewl http://dc-2 > wordlist.txt
 - http:// → Target site to crawl (extract all the words here).
 - wordlist.txt → Save it in wordlist .txt.
 
-![CeWL Output](./img/vulnhub-dc2/cewl-output.png)
+![CeWL Output](./img/vulnhub-dc2/cewl-output.webp)
 
 Then I used WPScan to brute force finding the matching passwords (wordlist.txt) for the users (user.txt).
 
@@ -113,21 +113,21 @@ wpscan --url http://dc-2 -U 'user.txt' -P 'wordlist.txt'
 - -U → Username list.
 - -P → Password list.
 
-![WPScan Brute Force Results](./img/vulnhub-dc2/WPScan-bf.png)
+![WPScan Brute Force Results](./img/vulnhub-dc2/WPScan-bf.webp)
 
 Credentials discovered.
 
 Then I logged in as Jerry.
 
-![DC: 2 Website Login](./img/vulnhub-dc2/DC2-login.png)
+![DC: 2 Website Login](./img/vulnhub-dc2/DC2-login.webp)
 
 After exploring the site, I found the **second flag**.
 
-![Jerry Dashboard](./img/vulnhub-dc2/Jerry-dashb.png)
+![Jerry Dashboard](./img/vulnhub-dc2/Jerry-dashb.webp)
 
 The content:
 
-![Flag 2](./img/vulnhub-dc2/flag2.png)
+![Flag 2](./img/vulnhub-dc2/flag2.webp)
 
 This flag means that WordPress exploitation is not the intended path and another entry point exists. Since SSH was discovered earlier on a non-standard port, this tells us to use SSH.
 
@@ -144,7 +144,7 @@ ssh tom@192.168.11.141 -p 7744
 parturient
 ```
 
-![Tom SSH](./img/vulnhub-dc2/Tom-ssh.png)
+![Tom SSH](./img/vulnhub-dc2/Tom-ssh.webp)
 
 After logging in, I saw `flag3.txt`, but I couldn’t run normal commands (cat).
 
@@ -172,7 +172,7 @@ I discovered that only `/home/tom/usr/bin` was available for executing commands.
 
 Then I ls that directory.
 
-![ls usr/bin](./img/vulnhub-dc2/ls-usr-bin.png)
+![ls usr/bin](./img/vulnhub-dc2/ls-usr-bin.webp)
 
 As shown here, only four allowed programs (less, ls, scp, and vi). This confirmed that the environment was intentionally restricted.
 
@@ -182,7 +182,7 @@ I then displayed the **third flag** using less.
 less flag3.txt
 ```
 
-![Flag 3](./img/vulnhub-dc2/flag3.png)
+![Flag 3](./img/vulnhub-dc2/flag3.webp)
 
 This flag means that we need to change user (using `su`) to Jerry.
 
@@ -219,7 +219,7 @@ Then Inside `vi`, I executed:
 - :set shell= → Defines which shell vi should spawn.
 - /bin/bash → The shell.
 
-![vi 1](./img/vulnhub-dc2/vi-1.png)
+![vi 1](./img/vulnhub-dc2/vi-1.webp)
 
 This sets the shell that `vi` will use when spawning a command shell.
 
@@ -231,7 +231,7 @@ Then I executed:
 
 - :shell → Opens that shell.
 
-![vi 2](./img/vulnhub-dc2/vi-2.png)
+![vi 2](./img/vulnhub-dc2/vi-2.webp)
 
 This gave me a normal bash shell.
 
@@ -259,7 +259,7 @@ ls
 
 And I found the **fourth flag**.
 
-![Flag 4](./img/vulnhub-dc2/flag4.png)
+![Flag 4](./img/vulnhub-dc2/flag4.webp)
 
 “you’re not home yet” this strongly means that root is the ‘ultimate’ home and “git outta here” means that I need to use git.
 
@@ -275,7 +275,7 @@ sudo -l
 
 Output:
 
-![Jerry sudo Permission](./img/vulnhub-dc2/Jerry-sudo.png)
+![Jerry sudo Permission](./img/vulnhub-dc2/Jerry-sudo.webp)
 
 This shows that Jerry can run `git` as root.
 
@@ -299,7 +299,7 @@ Inside pager:
 
 Now I’m root.
 
-![Jerry Root](./img/vulnhub-dc2/Jerry-root.png)
+![Jerry Root](./img/vulnhub-dc2/Jerry-root.webp)
 
 Then I cd and list the files there.
 
@@ -314,7 +314,7 @@ Then I found the **final flag**.
 cat final-flag.txt
 ```
 
-![Final Flag](./img/vulnhub-dc2/finalflag.png)
+![Final Flag](./img/vulnhub-dc2/finalflag.webp)
 
 Bomba! Settleee.
 

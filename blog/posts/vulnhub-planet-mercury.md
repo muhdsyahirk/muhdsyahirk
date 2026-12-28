@@ -33,7 +33,7 @@ nmap -sS 10.0.2.3
 sudo nmap -sCV -p 22,8080 10.0.2.3
 ```
 
-![Nmap Output](./img/vulnhub-planetmercury/Nmap-output.png)
+![Nmap Output](./img/vulnhub-planet-mercury/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -42,7 +42,7 @@ From the scan result, I noticed that:
 
 Then as usual, I browsed the site.
 
-![Mercury: Website](./img/vulnhub-planetmercury/web.png)
+![Mercury: Website](./img/vulnhub-planet-mercury/web.webp)
 
 I inspected the source code but I didn't find anything interesting.
 
@@ -63,21 +63,21 @@ I also used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate di
 
 After some time, I manually tried `/admin` in the URL and got an error page.
 
-![Mercury: Website Error](./img/vulnhub-planetmercury/web-error.png)
+![Mercury: Website Error](./img/vulnhub-planet-mercury/web-error.webp)
 
 Then I accessed `/mercuryfacts/`.
 
-![Mercury: Mercury Facts](./img/vulnhub-planetmercury/web-facts.png)
+![Mercury: Mercury Facts](./img/vulnhub-planet-mercury/web-facts.webp)
 
 Inside, I clicked 'Load a fact'.
 
-![Mercury: Load a Fact](./img/vulnhub-planetmercury/web-load-fact.png)
+![Mercury: Load a Fact](./img/vulnhub-planet-mercury/web-load-fact.webp)
 
 I noticed that when I changed the number in the URL, it displayed a different fact. That strongly suggested that the page was pulling data dynamically from a database.
 
 Then I accessed the 'Todo list' page.
 
-![Mercury: Todo](./img/vulnhub-planetmercury/web-todo.png)
+![Mercury: Todo](./img/vulnhub-planet-mercury/web-todo.webp)
 
 This confirmed that it was connected to a backend database, which is `mysql`.
 
@@ -171,11 +171,11 @@ mercuryisthesizeof0.056Earths
 
 After logging in, i found **user flag**.
 
-![User Flag](./img/vulnhub-planetmercury/user-flag.png)
+![User Flag](./img/vulnhub-planet-mercury/user-flag.webp)
 
 Then I continued enumerating the system and navigated to `mercury_proj`.
 
-![notes.txt](./img/vulnhub-planetmercury/notes.png)
+![notes.txt](./img/vulnhub-planet-mercury/notes.webp)
 
 Inside, there was a `notes.txt` file containing credentials.
 
@@ -191,7 +191,7 @@ mercurymeandiameteris4880km
 
 I checked `/etc/passwd` and confirmed that a user named 'linuxmaster' exists.
 
-![/etc/passwd](./img/vulnhub-planetmercury/etc-passwd.png)
+![/etc/passwd](./img/vulnhub-planet-mercury/etc-passwd.webp)
 
 So I switched user:
 
@@ -206,7 +206,7 @@ As usual, I performed my post-exploitation checklist.
 sudo -l
 ```
 
-![linuxmaster sudo Permission](./img/vulnhub-planetmercury/linuxmaster-sudo-l.png)
+![linuxmaster sudo Permission](./img/vulnhub-planet-mercury/linuxmaster-sudo-l.webp)
 
 This means:
 
@@ -216,7 +216,7 @@ This means:
 
 I inspected the script:
 
-![linuxmaster check_syslog.sh](./img/vulnhub-planetmercury/check-syslog.png)
+![linuxmaster check_syslog.sh](./img/vulnhub-planet-mercury/check-syslog.webp)
 
 The script simply prints the last 10 lines of `/var/log/syslog`. However, I noticed that it calls `tail` without an absolute path (`/usr/bin/tail`).
 
@@ -253,7 +253,7 @@ cd /root
 cat root_flag.txt
 ```
 
-![Root Flag](./img/vulnhub-planetmercury/root-flag.png)
+![Root Flag](./img/vulnhub-planet-mercury/root-flag.webp)
 
 Bomba! Settleee.
 

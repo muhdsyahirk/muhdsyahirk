@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.156.193
 sudo nmap -sCV -p 80,6498,65524 10.49.156.193
 ```
 
-![Nmap Output](./img/thm-easypeasy/Nmap-output.png)
+![Nmap Output](./img/thm-easypeasy/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -35,7 +35,7 @@ From the scan result, I noticed that:
 
 As usual, I browsed the site (port 80) first.
 
-![Easy Peasy: Website](./img/thm-easypeasy/web.png)
+![Easy Peasy: Website](./img/thm-easypeasy/web.webp)
 
 I also inspected the source code and I didn't find anything useful.
 
@@ -84,7 +84,7 @@ I found a `/hidden` directory, but nothing interesting there.
 
 Then I enumerate the `/hidden` directory.
 
-![Gobuster Output](./img/thm-easypeasy/gobuster-output.png)
+![Gobuster Output](./img/thm-easypeasy/gobuster-output.webp)
 
 I accessed `/whatever` and found this comment in the source code:
 
@@ -122,7 +122,7 @@ The hint 'ba' could mean base16 or 32 or 64 or etc. I then tried decoding it one
 
 I then accessed `/n0th1ng3ls3m4tt3r` directory.
 
-![Easy Peasy: Web /n0th1ng3ls3m4tt3r](./img/thm-easypeasy/web-nem.png)
+![Easy Peasy: Web /n0th1ng3ls3m4tt3r](./img/thm-easypeasy/web-nem.webp)
 
 Inside, I found another hash and an image file (not the background image), so I downloaded it.
 
@@ -132,7 +132,7 @@ I checked the hash type using [**hashcat**](https://www.kali.org/tools/hashcat/)
 hashcat --show 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81
 ```
 
-![Hash Type](./img/thm-easypeasy/hash-type.png)
+![Hash Type](./img/thm-easypeasy/hash-type.webp)
 
 After testing multiple modes, I found out that it was GOST R 34.11-94.
 
@@ -206,7 +206,7 @@ ls -al
 cat .mysecretcronjob.sh
 ```
 
-![mysecretcronjob](./img/thm-easypeasy/mysecretcronjob.png)
+![mysecretcronjob](./img/thm-easypeasy/mysecretcronjob.webp)
 
 Since script was writable, I appended:
 
