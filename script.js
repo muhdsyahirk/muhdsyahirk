@@ -4,72 +4,104 @@ const burger_cross = navBurger.querySelector("i");
 const navItem = document.querySelector(".nav-item");
 
 navBurger.addEventListener("click", () => {
-  navItem.classList.toggle("nav-item-mobile");
-  changeBurgerCross();
+  setMenu(!navItem.classList.contains("nav-item-mobile"));
 });
 
 const navLinks = document.querySelectorAll(".nav-item li a");
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
-    navItem.classList.remove("nav-item-mobile");
-    changeBurgerCross();
+    setMenu(false);
   });
 });
 
 document.addEventListener("click", (event) => {
   if (!navBurger.contains(event.target) && !navItem.contains(event.target)) {
-    navItem.classList.remove("nav-item-mobile");
-    if (burger_cross.classList.contains("fa-times")) {
-      burger_cross.classList.replace("fa-times", "fa-bars");
-    }
+    setMenu(false);
   }
 });
 
-function changeBurgerCross() {
-  if (burger_cross.classList.contains("fa-bars")) {
-    burger_cross.classList.replace("fa-bars", "fa-times");
-  } else {
-    burger_cross.classList.replace("fa-times", "fa-bars");
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setMenu(false);
   }
+});
+
+// Opens/closes the mobile menu, keeping the icon and screen reader labels in sync
+function setMenu(open) {
+  navItem.classList.toggle("nav-item-mobile", open);
+  navBurger.setAttribute("aria-expanded", open);
+  navBurger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  burger_cross.classList.toggle("fa-bars", !open);
+  burger_cross.classList.toggle("fa-times", open);
 }
 
 // SKILLS INFINITE SCROLL
-const scroller = document.querySelectorAll(".scroller");
+const scrollers = document.querySelectorAll(".scroller");
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  addAnimation();
+  scrollers.forEach((scroller) => {
+    scroller.setAttribute("data-animated", true);
+    fillScroller(scroller);
+  });
+
+  // The logos change size with the screen, so check the copies again
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => scrollers.forEach(fillScroller), 200);
+  });
 }
 
-function addAnimation() {
-  scroller.forEach((scroller) => {
-    scroller.setAttribute("data-animated", true);
+// Copies the logos until the row can loop without an empty gap (2 sets on
+// most screens, more on very wide ones). Each loop then moves the row by
+// exactly one set, so the restart can't be seen.
+function fillScroller(scroller) {
+  const scrollerInner = scroller.querySelector(".scroller-inner");
+  if (!scrollerInner) return;
 
-    const scrollerInner = scroller.querySelector(".scroller-inner");
+  const copies = Number(scrollerInner.dataset.copies || 1);
+  const setWidth = scrollerInner.offsetWidth / copies;
+  if (!setWidth) return;
 
-    if (scrollerInner) {
-      const scrollerContent = Array.from(scrollerInner.children);
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true);
-        duplicatedItem.setAttribute("aria-hidden", true);
-        scrollerInner.appendChild(duplicatedItem);
-      });
-    }
-  });
+  const needed = 1 + Math.ceil(scroller.offsetWidth / setWidth);
+  if (needed === copies) return;
+
+  // Start again from the original logos
+  const oldCopies = scrollerInner.querySelectorAll("[aria-hidden='true']");
+  oldCopies.forEach((copy) => copy.remove());
+  const logos = Array.from(scrollerInner.children);
+
+  for (let i = 1; i < needed; i++) {
+    logos.forEach((logo) => {
+      const copy = logo.cloneNode(true);
+      copy.setAttribute("aria-hidden", true);
+      scrollerInner.appendChild(copy);
+    });
+  }
+
+  scrollerInner.dataset.copies = needed;
+  scrollerInner.style.setProperty("--scroll-distance", `${-100 / needed}%`);
 }
 
 // LOADING
 const loader = document.getElementById("loader");
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    loader.classList.add("loader-hidden");
-    scrollInitialiser();
+let loaderHidden = false;
 
-    setTimeout(() => {
-      loader.style.display = "none";
-      // scrollInitialiser();
-    }, 1000);
+window.addEventListener("load", hideLoader);
+// On slow connections, don't keep visitors waiting for every last image
+setTimeout(hideLoader, 3000);
+
+function hideLoader() {
+  if (loaderHidden) return;
+  loaderHidden = true;
+
+  loader.classList.add("loader-hidden");
+  scrollInitialiser();
+
+  setTimeout(() => {
+    loader.style.display = "none";
   }, 500);
-});
+}
 
 // SCROLL ANIMATION
 function scrollInitialiser() {
@@ -90,3 +122,29 @@ function scrollInitialiser() {
 
   scrollElements.forEach((el) => scrollObserver.observe(el));
 }
+
+// YOUTUBE (the real player only loads when someone presses play)
+const ytButtons = document.querySelectorAll(".yt-lite");
+ytButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1`;
+    iframe.title = "YouTube video player";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+
+    button.replaceWith(iframe);
+    iframe.focus();
+  });
+});
+
+// FOOTER YEAR
+const footerYears = document.querySelectorAll(".footer-year");
+footerYears.forEach((year) => {
+  year.textContent = new Date().getFullYear();
+});
+
+// Lets the JS check in <head> know this file ran without errors (keep this last)
+window.siteReady = true;

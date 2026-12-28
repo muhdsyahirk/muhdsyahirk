@@ -1,4 +1,4 @@
-import { marked } from "https://cdn.jsdelivr.net/npm/marked/+esm";
+import { marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.4/+esm";
 
 const params = new URLSearchParams(window.location.search);
 const postParam = params.get("post");
@@ -9,7 +9,7 @@ const underConstruction = document.querySelector(".under-construction");
 
 async function loadPost() {
   if (!postParam) {
-    showUnderConstruction();
+    showNotFound();
     return;
   }
 
@@ -20,7 +20,7 @@ async function loadPost() {
     const postData = allPosts.find((p) => p.slug === postParam);
 
     if (!postData) {
-      showUnderConstruction();
+      showNotFound();
       return;
     }
 
@@ -33,6 +33,9 @@ async function loadPost() {
 
     // Display post
     document.title = `${postData.title} | Muhd Syahir`;
+    document
+      .querySelector('meta[name="description"]')
+      .setAttribute("content", postData.description);
     post.style.display = "flex";
     postContent.innerHTML = marked.parse(md);
 
@@ -100,6 +103,13 @@ function showUnderConstruction() {
   underConstruction.style.display = "flex";
   underConstruction.innerHTML =
     "<h2>Sorry,<br>Post Under Construction.<br>Come back later!</h2>";
+}
+
+// Wrong or missing ?post= in the link
+function showNotFound() {
+  underConstruction.style.display = "flex";
+  underConstruction.innerHTML =
+    '<h2>Sorry,<br>Post Not Found.<br>Back to the <a href="./blog.html">blog</a>!</h2>';
 }
 
 loadPost();
