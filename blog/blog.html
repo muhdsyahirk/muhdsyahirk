@@ -3,14 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Write-ups and writings by Muhd Syahir: CTF walkthroughs from TryHackMe and VulnHub, plus network and security projects."
+    />
     <title>Blog | Muhd Syahir</title>
-    <link rel="icon" href="../img/dumpling-logo.png" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="canonical" href="https://muhdsyahirk.com/blog/blog.html" />
+    <!-- SHARE PREVIEW (LinkedIn, WhatsApp, Discord, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Muhd Syahir" />
+    <meta
+      property="og:title"
+      content="Write-Ups &amp; Writings | Muhd Syahir"
+    />
+    <meta
+      property="og:description"
+      content="Write-ups and writings by Muhd Syahir: CTF walkthroughs from TryHackMe and VulnHub, plus network and security projects."
+    />
+    <meta property="og:url" content="https://muhdsyahirk.com/blog/blog.html" />
+    <meta
+      property="og:image"
+      content="https://muhdsyahirk.com/img/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hey there, I'm Syahir" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="../style.css" />
+    <!-- JS CHECK: style.css only hides the loader and scroll animations while
+         this class is on <html>. If script.js never finishes, it's removed. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => {
+        if (!window.siteReady) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 5000);
+    </script>
     <script src="../script.js" defer></script>
     <script type="module" src="./blog.js"></script>
     <script
       src="https://kit.fontawesome.com/ec08b82533.js"
       crossorigin="anonymous"
+      defer
     ></script>
   </head>
   <body>
@@ -22,12 +58,20 @@
     <nav>
       <div class="nav-container">
         <div class="nav-img">
-          <a href="../index.html#main"
-            ><img src="../img/dumpling-logo.png" alt="Q"
+          <a href="../index.html#hero"
+            ><img src="../img/dumpling-logo.webp" alt="Q"
           /></a>
         </div>
-        <a class="nav-burger"><i class="fa-solid fa-bars"></i></a>
-        <ul class="nav-item">
+        <button
+          type="button"
+          class="nav-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul id="nav-menu" class="nav-item">
           <li><a href="../index.html#about">ABOUT</a></li>
           <li><a href="../index.html#skill">SKILLS</a></li>
           <li><a href="../index.html#project">PROJECTS</a></li>
@@ -36,7 +80,7 @@
       </div>
     </nav>
     <!-- BLOG -->
-    <div class="blog">
+    <main class="blog">
       <div class="blog-blog">
         <div class="blog-title">
           <h1>MY <span class="text-color">WRITE-UPS & WRITINGS</span></h1>
@@ -73,12 +117,13 @@
           <div class="blog-posts"></div>
         </div>
       </div>
-    </div>
+    </main>
     <!-- FOOTER -->
     <footer>
       <div class="footer-container">
         <p>
-          <i class="fa-regular fa-copyright"></i> 2025
+          <i class="fa-regular fa-copyright"></i>
+          <span class="footer-year">2026</span>
           <span class="text-bold">Muhd Syahir</span>. All Rights Reserved.
         </p>
         <p>Made from scratch | Icon by <span class="text-bold">Q</span></p>

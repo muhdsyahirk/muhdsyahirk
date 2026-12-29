@@ -25,7 +25,7 @@ nmap -T4 -p- 10.48.154.138
 sudo nmap -sCV -p 22,80 10.48.154.138
 ```
 
-![Nmap Output](./img/thm-library/Nmap-output.png)
+![Nmap Output](./img/thm-library/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -34,7 +34,7 @@ From the scan result, I noticed that:
 
 As usual, I browsed the site first.
 
-![Library: Website](./img/thm-library/web.png)
+![Library: Website](./img/thm-library/web.webp)
 
 Nothing interesting was found, including in the source code.
 
@@ -59,7 +59,7 @@ Next, I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate d
 gobuster dir -u http://10.48.154.138 -w /usr/share/wordlists/dirb/big.txt -t 100
 ```
 
-![Gobuster Output](./img/thm-library/gobuster-output.png)
+![Gobuster Output](./img/thm-library/gobuster-output.webp)
 
 Nothing interesting was found here as well.
 
@@ -81,7 +81,7 @@ The attack was successful, and I obtained valid credentials.
 
 I logged in via SSH and found the **user flag**.
 
-![User Flag](./img/thm-library/user-flag.png)
+![User Flag](./img/thm-library/user-flag.webp)
 
 ---
 
@@ -141,7 +141,7 @@ I successfully became root.
 
 I then navigated to `/root` directory and retrieved the **root flag**.
 
-![Root Flag](./img/thm-library/root-flag.png)
+![Root Flag](./img/thm-library/root-flag.webp)
 
 Bomba! Settleee.
 

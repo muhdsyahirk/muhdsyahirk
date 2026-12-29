@@ -26,7 +26,7 @@ It's built in **Python** with **Scapy** (packets), **PySide6** (GUI) and **PyQtG
 
 On Windows, Scapy gives you ugly interface names like `\Device\NPF_{GUID}` because it goes through the Npcap driver. Nobody knows which one is their Wi-Fi. So I used **psutil** to match each interface's MAC address with Scapy, which gives you friendly names like "Wi-Fi" and "Ethernet".
 
-![Interface Selection](./img/proj-netmon/interface-select.png)
+![Interface Selection](./img/proj-netmon/interface-select.webp)
 
 You also choose a **network size** (subnet). The options change based on the network you're on, so on a /17 network you get /17 down to /28. This matters later for host discovery, because scanning a /17 takes a lot longer than a /24.
 
@@ -41,7 +41,7 @@ Click **Start** and NetMon starts sniffing. Every packet shows as `source → de
 
 If a device is saved in the database, you see its name (like "Syahir's Laptop") instead of an IP.
 
-![Capture](./img/proj-netmon/capture.png)
+![Capture](./img/proj-netmon/capture.webp)
 
 Click any packet to see its details, layer by layer:
 
@@ -93,7 +93,7 @@ The host scan threshold isn't fixed. It scales with the subnet size, because sca
 
 Every alert pops up as a **desktop notification** (using **plyer**) and shows up in the Alert panel:
 
-![Alerts](./img/proj-netmon/alerts.png)
+![Alerts](./img/proj-netmon/alerts.webp)
 
 Click an alert and you get the time, the evidence, the attacker's details (when there are any), and a suggestion like "If unknown, disconnect the device from the network". That last part is the whole point for non-technical users.
 
@@ -110,7 +110,7 @@ To test the detections, I simulated each attack from a Kali Linux laptop with an
 - a DHCP starvation flood: caught (**130 requests in 1.34 seconds**)
 - the Alfa adapter joining the network as a new device: caught
 
-![DHCP Starvation Alert](./img/proj-netmon/alert-dhcp-starvation.png)
+![DHCP Starvation Alert](./img/proj-netmon/alert-dhcp-starvation.webp)
 
 I also wrote MAC spoofing detection (one MAC showing up with multiple IPs during a host scan), but I couldn't test it properly because my Alfa adapter (AWUS036ACS) doesn't support changing its MAC address. RIP.
 

@@ -6,7 +6,7 @@ _7 min read · January 17, 2025 · by Muhd Syahir_
 
 ## Entry Log
 
-![Network](./img/proj-net-con/Network.png)
+![Network](./img/proj-net-con/Network.webp)
 
 In this mini-blog, I'll show you how my group designed and built a network for **Upcare Clinic**, a (fictional) 2-storey clinic. This was our group project for the Networking Concepts & Practices course, and we simulated the whole thing in **GNS3**.
 
@@ -32,7 +32,7 @@ The clinic has 5 areas spread across 2 floors:
 
 Each department gets its own access switch, and everything connects back to the server room.
 
-![Logical Design](./img/proj-net-con/logical.png)
+![Logical Design](./img/proj-net-con/logical.webp)
 
 ---
 
@@ -98,7 +98,7 @@ R1 has the higher priority, so it's the **active** router and R2 waits on **stan
 
 We tested it by literally deleting R1-MAIN in GNS3 while pinging between departments. The ping kept going. Then we removed R1-MAIN **and** the core switch at the same time, and it still worked.
 
-![Redundancy Demo](./img/proj-net-con/hsrp.png)
+![Redundancy Demo](./img/proj-net-con/hsrp.webp)
 
 ---
 

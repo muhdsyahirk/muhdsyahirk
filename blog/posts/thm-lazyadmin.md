@@ -25,7 +25,7 @@ nmap -T4 -p- 10.48.133.83
 sudo nmap -sCV -p 22,80 10.48.133.83
 ```
 
-![Nmap Output](./img/thm-lazyadmin/Nmap-output.png)
+![Nmap Output](./img/thm-lazyadmin/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -34,7 +34,7 @@ From the scan result, I noticed that:
 
 As usual, I browsed the site first.
 
-![Lazy Admin: Website](./img/thm-lazyadmin/web.png)
+![Lazy Admin: Website](./img/thm-lazyadmin/web.webp)
 
 It was just the default Apache2 Ubuntu page. I also checked the source code but didn't find anything interesting.
 
@@ -48,11 +48,11 @@ I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate the sit
 gobuster dir -u http://10.48.133.83/ -w /usr/share/wordlists/dirb/big.txt
 ```
 
-![Gobuster Output](./img/thm-lazyadmin/gobuster-output.png)
+![Gobuster Output](./img/thm-lazyadmin/gobuster-output.webp)
 
 Then I accessed `/content` directory.
 
-![Lazy Admin: Website /content](./img/thm-lazyadmin/web-content.png)
+![Lazy Admin: Website /content](./img/thm-lazyadmin/web-content.webp)
 
 As shown here, the site was running **SweetRice CMS**.
 
@@ -62,7 +62,7 @@ I continued enumerating.
 gobuster dir -u http://10.48.133.83/content -w /usr/share/wordlists/dirb/big.txt
 ```
 
-![Gobuster Output 2](./img/thm-lazyadmin/gobuster-output-2.png)
+![Gobuster Output 2](./img/thm-lazyadmin/gobuster-output-2.webp)
 
 From the results"
 
@@ -113,7 +113,7 @@ After logging in at `/as`, I explored the dashboard and found database credentia
 
 I also found a file upload feature under Post → Create.
 
-![Lazy Admin: Dashboard Create Post](./img/thm-lazyadmin/web-create-post.png)
+![Lazy Admin: Dashboard Create Post](./img/thm-lazyadmin/web-create-post.webp)
 
 I copied the PHP reverse shell available on my machine:
 
@@ -143,7 +143,7 @@ Then I clicked the uploaded file in `/attachment` and received a reverse shell.
 
 After gaining shell access, I found the **user flag** inside `/home/itguy` directory.
 
-![User Flag](./img/thm-lazyadmin/user-flag.png)
+![User Flag](./img/thm-lazyadmin/user-flag.webp)
 
 Then I checked the `mysql_login.txt`:
 
@@ -233,7 +233,7 @@ cd /root
 cat root.txt
 ```
 
-![Root Flag](./img/thm-lazyadmin/root-flag.png)
+![Root Flag](./img/thm-lazyadmin/root-flag.webp)
 
 Bomba! Settleee.
 

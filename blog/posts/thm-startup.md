@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.168.244
 sudo nmap -sCV -p 21,22,80 10.49.168.244
 ```
 
-![Nmap Output](./img/thm-startup/Nmap-output.png)
+![Nmap Output](./img/thm-startup/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -35,7 +35,7 @@ From the scan result, I noticed that:
 
 As usual, I browsed the site first.
 
-![Startup: Website](./img/thm-startup/web.png)
+![Startup: Website](./img/thm-startup/web.webp)
 
 Nothing interesting here as well as in the source code.
 
@@ -49,11 +49,11 @@ Next, I used [**Gobuster**](https://www.kali.org/tools/gobuster/) to enumerate t
 gobuster dir -u http://10.49.168.244 -w /usr/share/wordlists/dirb/big.txt -t 100
 ```
 
-![Gobuster Output](./img/thm-startup/gobuster-output.png)
+![Gobuster Output](./img/thm-startup/gobuster-output.webp)
 
 I then accessed `/files` and found the same directory and files as seen earlier from the Nmap output.
 
-![Startup: Web /files](./img/thm-startup/web-files.png)
+![Startup: Web /files](./img/thm-startup/web-files.webp)
 
 At this point, I thought I could upload a reverse shell into the `/ftp` directory and access it through the browser.
 
@@ -86,7 +86,7 @@ local: php-reverse-shell.php remote: php-reverse-shell.php
 5491 bytes sent in 00:00 (33.11 KiB/s)
 ```
 
-![Startup: Web /files/ftp](./img/thm-startup/web-filesftp.png)
+![Startup: Web /files/ftp](./img/thm-startup/web-filesftp.webp)
 
 The file uploaded successfully.
 
@@ -137,7 +137,7 @@ c4ntg3t3n0ughsp1c3
 
 It worked and I found the **user flag**.
 
-![User Flag](./img/thm-startup/user-flag.png)
+![User Flag](./img/thm-startup/user-flag.webp)
 
 ---
 
@@ -148,7 +148,7 @@ Inside the `/scripts` directory, I found:
 - `planner.sh` → owned by root.
 - `print.sh` → owned by user `lennie` (writable).
 
-![Lennie Enum](./img/thm-startup/lennie-enum.png)
+![Lennie Enum](./img/thm-startup/lennie-enum.webp)
 
 `planner.sh` executes `print.sh`, which means I can potentially execute commands as root.
 
@@ -187,7 +187,7 @@ And I successfully became root.
 
 I then navigated to `/root` directory and retrieved the **root flag**.
 
-![Root Flag](./img/thm-startup/root-flag.png)
+![Root Flag](./img/thm-startup/root-flag.webp)
 
 Bomba! Settleee.
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page Not Found | Muhd Syahir</title>
+    <!-- GitHub Pages shows this page for any address that doesn't exist, at
+         any depth, so every path here starts from the site root (/) -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/style.css" />
+    <!-- JS CHECK: style.css only hides the loader and scroll animations while
+         this class is on <html>. If script.js never finishes, it's removed. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => {
+        if (!window.siteReady) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 5000);
+    </script>
+    <script src="/script.js" defer></script>
+    <script
+      src="https://kit.fontawesome.com/ec08b82533.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+  </head>
+  <body>
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="loader"></div>
+    </div>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-container">
+        <div class="nav-img">
+          <a href="/#hero"><img src="/img/dumpling-logo.webp" alt="Q" /></a>
+        </div>
+        <button
+          type="button"
+          class="nav-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul id="nav-menu" class="nav-item">
+          <li><a href="/#about">ABOUT</a></li>
+          <li><a href="/#skill">SKILLS</a></li>
+          <li><a href="/#project">PROJECTS</a></li>
+          <li><a href="/blog/blog.html">BLOG</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <!-- NOT FOUND -->
+      <div class="under-construction page-404">
+        <h2>Sorry,<br />Page Not Found.<br />Back to <a href="/">home</a>!</h2>
+      </div>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <p>
+          <i class="fa-regular fa-copyright"></i>
+          <span class="footer-year">2026</span>
+          <span class="text-bold">Muhd Syahir</span>. All Rights Reserved.
+        </p>
+        <p>Made from scratch | Icon by <span class="text-bold">Q</span></p>
+      </div>
+    </footer>
+  </body>
+</html>

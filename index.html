@@ -3,26 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="title" content="Muhd Syahir Portfolio" />
     <meta
       name="description"
-      content="Hey there, I'm Muhd Syahir. I'm a final-year undergraduate computer science student, specialising in Network and Security."
+      content="Hey there, I'm Muhd Syahir. I'm a Computer Science graduate, specialising in Network and Security."
     />
     <title>Muhd Syahir</title>
     <!-- <link rel="icon" type="image/png" href="./img/dumpling-logo.png" /> -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="canonical" href="https://www.muhdsyahirk.com" />
+    <link rel="canonical" href="https://muhdsyahirk.com/" />
+    <!-- SHARE PREVIEW (LinkedIn, WhatsApp, Discord, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Muhd Syahir" />
+    <meta property="og:title" content="Muhd Syahir | Cybersecurity" />
+    <meta
+      property="og:description"
+      content="Hey there, I'm Muhd Syahir. I'm a Computer Science graduate, specialising in Network and Security."
+    />
+    <meta property="og:url" content="https://muhdsyahirk.com/" />
+    <meta
+      property="og:image"
+      content="https://muhdsyahirk.com/img/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hey there, I'm Syahir" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./style.css" />
+    <!-- JS CHECK: style.css only hides the loader and scroll animations while
+         this class is on <html>. If script.js never finishes, it's removed. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => {
+        if (!window.siteReady) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 5000);
+    </script>
     <script src="./script.js" defer></script>
     <script
       src="https://kit.fontawesome.com/ec08b82533.js"
       crossorigin="anonymous"
+      defer
     ></script>
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
   </head>
   <body>
     <!-- LOADER -->
@@ -33,10 +55,18 @@
     <nav>
       <div class="nav-container">
         <div class="nav-img">
-          <a href="#main"><img src="./img/dumpling-logo.png" alt="Q" /></a>
+          <a href="#hero"><img src="./img/dumpling-logo.webp" alt="Q" /></a>
         </div>
-        <a class="nav-burger"><i class="fa-solid fa-bars"></i></a>
-        <ul class="nav-item">
+        <button
+          type="button"
+          class="nav-burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul id="nav-menu" class="nav-item">
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#skill">SKILLS</a></li>
           <li><a href="#project">PROJECTS</a></li>
@@ -44,662 +74,721 @@
         </ul>
       </div>
     </nav>
-    <!-- MAIN -->
-    <div id="main" class="main">
-      <div class="main-container">
-        <img src="./img/syahir.png" alt="Syahir" class="main-img" />
-        <div class="main-content">
-          <div class="main-content-text"><p>Hey there,</p></div>
-          <div class="main-content-name">
-            <p>
-              I'm
-              <span class="main-name" data-scroll-class="scroll-color"
-                >Syahir</span
-              >
-            </p>
-          </div>
-          <div class="main-content-brief">
-            <p>
-              a Network & Security graduate, with interest in defending
-              enterprise systems
-            </p>
-          </div>
-          <div class="main-content-link">
-            <ul>
-              <li>
-                <a href="mailto:muhdsyahirk@gmail.com"
-                  ><i class="fa-solid fa-envelope"></i
-                ></a>
-              </li>
-              <li>
-                <a href="https://github.com/muhdsyahirk" target="_blank"
-                  ><i class="fa-brands fa-github"></i
-                ></a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/muhammad-syahir-mohd-kamal/"
-                  target="_blank"
-                  ><i class="fa-brands fa-linkedin"></i
-                ></a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- ABOUT -->
-    <div id="about" class="about">
-      <div class="about-container">
-        <div class="about-title">
-          <p>MY <span class="text-color">TIMELINE</span></p>
-        </div>
-        <div class="about-timeline">
-          <div class="about-row">
-            <div class="about-content about-content-not-empty">
-              <p>OCT 2022 &ndash; OCT 2026</p>
-              <p data-scroll-class="scroll-simple">
-                Bachelor's Degree in
-                <span class="text-color">Computer Science</span> (Hons.)
-              </p>
-              <p data-scroll-class="scroll-simple">
-                Specialised in Network & Security, focusing on cybersecurity,
-                networking (CCNA) and system administration.
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="hero">
+        <div class="hero-container">
+          <img
+            src="./img/syahir.webp"
+            alt="Syahir"
+            width="966"
+            height="1208"
+            class="hero-img"
+          />
+          <div class="hero-content">
+            <div class="hero-content-text"><p>Hey there,</p></div>
+            <div class="hero-content-name">
+              <h1>
+                I'm
+                <span class="hero-name" data-scroll-class="scroll-color"
+                  >Syahir</span
+                >
+              </h1>
+            </div>
+            <div class="hero-content-brief">
+              <p>
+                a Network & Security graduate, with interest in defending
+                enterprise systems
               </p>
             </div>
-            <div class="about-content-mid">
-              <div
-                class="about-content-mid-line about-content-mid-line-top"
-                data-scroll-class="scroll-line"
-              ></div>
-              <div
-                class="about-content-mid-circle"
-                data-scroll-class="scroll-circle"
-              ></div>
-              <div
-                class="about-content-mid-line about-content-mid-line-bot"
-                data-scroll-class="scroll-line"
-              ></div>
+            <div class="hero-content-link">
+              <ul>
+                <li>
+                  <a href="mailto:muhdsyahirk@gmail.com" aria-label="Email"
+                    ><i class="fa-solid fa-envelope"></i
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/muhdsyahirk"
+                    target="_blank"
+                    aria-label="GitHub"
+                    ><i class="fa-brands fa-github"></i
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/muhammad-syahir-mohd-kamal/"
+                    target="_blank"
+                    aria-label="LinkedIn"
+                    ><i class="fa-brands fa-linkedin"></i
+                  ></a>
+                </li>
+              </ul>
             </div>
-            <div class="about-content about-content-empty"></div>
-          </div>
-          <div class="about-row">
-            <div class="about-content about-content-not-empty">
-              <p>MAR 2026 &ndash; SEPT 2026</p>
-              <p data-scroll-class="scroll-simple">
-                L1 <span class="text-color">SOC Analyst</span> Internship
-              </p>
-              <p data-scroll-class="scroll-simple">
-                Monitored security alerts using ELK Stack, performed threat
-                hunting and managed incident tickets across 5 clients.
-              </p>
-            </div>
-            <div class="about-content-mid">
-              <div
-                class="about-content-mid-line about-content-mid-line-top"
-                data-scroll-class="scroll-line"
-              ></div>
-              <div
-                class="about-content-mid-circle"
-                data-scroll-class="scroll-circle"
-              ></div>
-              <div
-                class="about-content-mid-line about-content-mid-line-bot"
-                data-scroll-class="scroll-line"
-              ></div>
-            </div>
-            <div class="about-content about-content-empty"></div>
-          </div>
-          <div class="about-row">
-            <div class="about-content about-content-not-empty">
-              <p>NOV 2026 &ndash; DEC 2026</p>
-              <p data-scroll-class="scroll-simple">
-                Cybersecurity & Networking
-                <span class="text-color">for Industry 4.0</span> Program
-              </p>
-              <p data-scroll-class="scroll-simple">
-                Gained hands-on experience in SOC operations (Blue), OT security
-                (PLC) and penetration testing (Red) practices.
-              </p>
-            </div>
-            <div class="about-content-mid">
-              <div
-                class="about-content-mid-line about-content-mid-line-top"
-                data-scroll-class="scroll-line"
-              ></div>
-              <div
-                class="about-content-mid-circle"
-                data-scroll-class="scroll-circle"
-              ></div>
-              <div
-                class="about-content-mid-line about-content-mid-line-bot"
-                data-scroll-class="scroll-line"
-              ></div>
-            </div>
-            <div class="about-content about-content-empty"></div>
-          </div>
-          <div class="about-row about-current">
-            <div class="about-content about-content-not-empty">
-              <p>PRESENT &ndash; PRESENT</p>
-              <p data-scroll-class="scroll-simple">
-                Seeking
-                <span class="text-color">Cybersecurity Opportunities</span>
-              </p>
-              <p data-scroll-class="scroll-simple">
-                Looking to apply my skills in SOC, network security or
-                penetration testing while continuing to grow professionally.
-              </p>
-            </div>
-            <div class="about-content-mid">
-              <div
-                class="about-content-mid-line about-content-mid-line-top"
-                data-scroll-class="scroll-line"
-              ></div>
-              <div
-                class="about-content-mid-circle"
-                data-scroll-class="scroll-circle"
-              ></div>
-              <div
-                class="about-content-mid-line about-content-mid-line-bot"
-                data-scroll-class="scroll-line"
-              ></div>
-            </div>
-            <div class="about-content about-content-empty"></div>
-          </div>
-          <div class="about-row">
-            <div class="about-content about-content-not-empty">
-              <p>FUTURE &ndash; FUTURE</p>
-              <p data-scroll-class="scroll-simple">
-                Aspiring <span class="text-color">Threat Hunter</span>
-              </p>
-              <p data-scroll-class="scroll-simple">
-                Aim to grow into an advanced role in threat detection and
-                security operations while expanding my technical expertise.
-              </p>
-            </div>
-            <div class="about-content-mid">
-              <div
-                class="about-content-mid-line about-content-mid-line-top"
-                data-scroll-class="scroll-line"
-              ></div>
-              <div
-                class="about-content-mid-circle"
-                data-scroll-class="scroll-circle"
-              ></div>
-              <div
-                class="about-content-mid-line about-content-mid-line-bot"
-                data-scroll-class="scroll-line"
-              ></div>
-            </div>
-            <div class="about-content about-content-empty"></div>
           </div>
         </div>
-      </div>
-    </div>
-    <!-- SKILL -->
-    <div id="skill" class="skill">
-      <div class="skill-container scroller" data-direction="right">
-        <ul class="skill-list scroller-inner">
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/n8n/n8n-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li><img src="./img/skills/nmap.svg" alt="Nmap" loading="lazy" /></li>
-          <li>
-            <img
-              src="./img/skills/Bettercap.svg"
-              alt="Bettercap"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="./img/skills/Metasploit.svg"
-              alt="Metasploit"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img src="./img/skills/Scapy.svg" alt="Scapy" loading="lazy" />
-          </li>
-          <li>
-            <img
-              src="./img/skills/netcat-logo.svg"
-              alt="Netcat"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="./img/skills/wireshark.svg"
-              alt="Wireshark"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img src="./img/skills/SET.svg" alt="SEToolkit" loading="lazy" />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-plain.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kalilinux/kalilinux-original.svg"
-              loading="lazy"
-            />
-          </li>
-        </ul>
-      </div>
-      <div class="skill-container scroller">
-        <ul class="skill-list scroller-inner">
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodered/nodered-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="./img/skills/aircrack-ng.svg"
-              alt="Aircrack-ng"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img src="./img/skills/APKtool.svg" alt="APKtool" loading="lazy" />
-          </li>
-          <li>
-            <img
-              src="./img/skills/burpsuite.svg"
-              alt="Burp Suite"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="./img/skills/autopsysvg.svg"
-              alt="Autopsy"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/qt/qt-original.svg"
-              loading="lazy"
-            />
-          </li>
-          <li>
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
-              loading="lazy"
-            />
-          </li>
-        </ul>
-      </div>
-    </div>
-    <!-- PROJECT -->
-    <div id="project" class="project">
-      <div class="project-container">
-        <div class="project-title">
-          <p>My <span class="text-color">Projects</span></p>
+      </section>
+      <!-- ABOUT -->
+      <section id="about" class="about">
+        <div class="about-container">
+          <div class="about-title">
+            <h2>MY <span class="text-color">TIMELINE</span></h2>
+          </div>
+          <ol class="about-timeline">
+            <li class="about-row">
+              <div class="about-content">
+                <p class="about-date">OCT 2022 &ndash; OCT 2026</p>
+                <h3 class="about-headline" data-scroll-class="scroll-simple">
+                  Bachelor's Degree in
+                  <span class="text-color">Computer Science</span> (Hons.)
+                </h3>
+                <p class="about-desc" data-scroll-class="scroll-simple">
+                  Specialised in Network & Security, focusing on cybersecurity,
+                  networking (CCNA) and system administration.
+                </p>
+              </div>
+              <div class="about-content-mid">
+                <div
+                  class="about-content-mid-line about-content-mid-line-top"
+                  data-scroll-class="scroll-line"
+                ></div>
+                <div
+                  class="about-content-mid-circle"
+                  data-scroll-class="scroll-circle"
+                ></div>
+                <div
+                  class="about-content-mid-line about-content-mid-line-bot"
+                  data-scroll-class="scroll-line"
+                ></div>
+              </div>
+            </li>
+            <li class="about-row">
+              <div class="about-content">
+                <p class="about-date">MAR 2026 &ndash; SEPT 2026</p>
+                <h3 class="about-headline" data-scroll-class="scroll-simple">
+                  L1 <span class="text-color">SOC Analyst</span> Internship
+                </h3>
+                <p class="about-desc" data-scroll-class="scroll-simple">
+                  Monitored security alerts using ELK Stack, performed threat
+                  hunting and managed incident tickets across 5 clients.
+                </p>
+              </div>
+              <div class="about-content-mid">
+                <div
+                  class="about-content-mid-line about-content-mid-line-top"
+                  data-scroll-class="scroll-line"
+                ></div>
+                <div
+                  class="about-content-mid-circle"
+                  data-scroll-class="scroll-circle"
+                ></div>
+                <div
+                  class="about-content-mid-line about-content-mid-line-bot"
+                  data-scroll-class="scroll-line"
+                ></div>
+              </div>
+            </li>
+            <li class="about-row">
+              <div class="about-content">
+                <p class="about-date">NOV 2026 &ndash; DEC 2026</p>
+                <h3 class="about-headline" data-scroll-class="scroll-simple">
+                  Cybersecurity & Networking
+                  <span class="text-color">for Industry 4.0</span> Program
+                </h3>
+                <p class="about-desc" data-scroll-class="scroll-simple">
+                  Gained hands-on experience in SOC operations (Blue), OT
+                  security (PLC) and penetration testing (Red) practices.
+                </p>
+              </div>
+              <div class="about-content-mid">
+                <div
+                  class="about-content-mid-line about-content-mid-line-top"
+                  data-scroll-class="scroll-line"
+                ></div>
+                <div
+                  class="about-content-mid-circle"
+                  data-scroll-class="scroll-circle"
+                ></div>
+                <div
+                  class="about-content-mid-line about-content-mid-line-bot"
+                  data-scroll-class="scroll-line"
+                ></div>
+              </div>
+            </li>
+            <li class="about-row about-current">
+              <div class="about-content">
+                <p class="about-date">PRESENT</p>
+                <h3 class="about-headline" data-scroll-class="scroll-simple">
+                  Seeking
+                  <span class="text-color">Cybersecurity Opportunities</span>
+                </h3>
+                <p class="about-desc" data-scroll-class="scroll-simple">
+                  Looking to apply my skills in SOC, network security or
+                  penetration testing while continuing to grow professionally.
+                </p>
+              </div>
+              <div class="about-content-mid">
+                <div
+                  class="about-content-mid-line about-content-mid-line-top"
+                  data-scroll-class="scroll-line"
+                ></div>
+                <div
+                  class="about-content-mid-circle"
+                  data-scroll-class="scroll-circle"
+                ></div>
+                <div
+                  class="about-content-mid-line about-content-mid-line-bot"
+                  data-scroll-class="scroll-line"
+                ></div>
+              </div>
+            </li>
+            <li class="about-row">
+              <div class="about-content">
+                <p class="about-date">FUTURE</p>
+                <h3 class="about-headline" data-scroll-class="scroll-simple">
+                  Aspiring <span class="text-color">Threat Hunter</span>
+                </h3>
+                <p class="about-desc" data-scroll-class="scroll-simple">
+                  Aim to grow into an advanced role in threat detection and
+                  security operations while expanding my technical expertise.
+                </p>
+              </div>
+              <div class="about-content-mid">
+                <div
+                  class="about-content-mid-line about-content-mid-line-top"
+                  data-scroll-class="scroll-line"
+                ></div>
+                <div
+                  class="about-content-mid-circle"
+                  data-scroll-class="scroll-circle"
+                ></div>
+                <div
+                  class="about-content-mid-line about-content-mid-line-bot"
+                  data-scroll-class="scroll-line"
+                ></div>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div class="project-content">
-          <a
-            href="https://github.com/muhdsyahirk/watch-rotation"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+      </section>
+      <!-- SKILL -->
+      <section id="skill" class="skill">
+        <h2 class="visually-hidden">Skills</h2>
+        <div class="skill-container scroller" data-direction="right">
+          <ul class="skill-list scroller-inner">
+            <li>
               <img
-                src="./img/projects/Watch-Rotation.png"
-                alt="XXX"
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/n8n/n8n-original.svg"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p><i class="fa-solid fa-robot"></i> AI & Automation</p>
-              </div>
-              <div class="p-title">
-                <p>Watch Rotation Automation</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  As someone who loves watches, I built a self-hosted n8n
-                  dashboard that picks my watch of the day based on weather,
-                  calendar, and rotation.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="./blog/post.html?post=proj-sentinel-cell"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
               <img
-                src="./img/projects/OT-Security.png"
-                alt="OT-Security"
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-solid fa-shield-halved"></i> Network & Security
-                </p>
-              </div>
-              <div class="p-title">
-                <p>Operation Sentinel Cell: AI-Assisted OT SOC</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  AI-assisted OT security monitoring with Wazuh, n8n triage and
-                  a decoy PLC honeypot.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="./blog/post.html?post=proj-netmon"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
+              <img src="./img/skills/nmap.svg" alt="Nmap" loading="lazy" />
+            </li>
+            <li>
               <img
-                src="./img/projects/NetMon.png"
-                alt="NetMon"
+                src="./img/skills/Bettercap.svg"
+                alt="Bettercap"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-solid fa-shield-halved"></i> Network & Security
-                </p>
-              </div>
-              <div class="p-title">
-                <p>NetMon: Network Monitoring System & Analysis</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  My degree FYP! Designed to assist non-technical users to
-                  monitor their home network.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a href="#" class="project-p" data-scroll-class="scroll-simple">
-            <div class="p-res">
-              <img src="./img/projects/Forensic.png" alt="DEF" loading="lazy" />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-solid fa-shield-halved"></i> Network & Security
-                </p>
-              </div>
-              <div class="p-title">
-                <p>Digital Forensic Investigation of Financial Fraud</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Simulated forensic investigation by analyzing altered/deleted
-                  files to trace attacker's footprints.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="./blog/post.html?post=proj-net-con"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
               <img
-                src="./img/projects/Network.png"
-                alt="Network"
+                src="./img/skills/Metasploit.svg"
+                alt="Metasploit"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-solid fa-shield-halved"></i> Network & Security
-                </p>
-              </div>
-              <div class="p-title">
-                <p>Designing & Configuring a Secure Network</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Designed a network for a fictional clinic and implemented
-                  redundancy and firewall rules.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://muhdsyahirk.github.io/Amir-Barbershop/"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
+              <img src="./img/skills/Scapy.svg" alt="Scapy" loading="lazy" />
+            </li>
+            <li>
               <img
-                src="./img/projects/Amirr-Barbershop.png"
-                alt="Amir Barbershop"
+                src="./img/skills/netcat-logo.svg"
+                alt="Netcat"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-regular fa-window-maximize"></i> Web Development
-                </p>
-              </div>
-              <div class="p-title">
-                <p>Amirr Barbershop</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Created a website for my brother-in-law's barbershop business.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://muhdsyahirk.github.io/Mi-Noir/"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
+              <img src="./img/skills/SET.svg" alt="SEToolkit" loading="lazy" />
+            </li>
+            <li>
               <img
-                src="./img/projects/Mi-Noir.png"
-                alt="Mi-Noir"
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/solidity/solidity-plain.svg"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p>
-                  <i class="fa-regular fa-window-maximize"></i> Web Development
-                </p>
-              </div>
-              <div class="p-title">
-                <p>Mi-Noir Website</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Collabed with my teammates to make our CTF group's website.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://github.com/muhdsyahirk/Zahir-Supply-Chain-Tracking-dApp"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
+            </li>
+            <li>
               <img
-                src="./img/projects/Blockchain.png"
-                alt="Halal SC"
+                src="./img/skills/wireshark.svg"
+                alt="Wireshark"
                 loading="lazy"
               />
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p><i class="fa-solid fa-link"></i> Blockchain</p>
-              </div>
-              <div class="p-title">
-                <p>Zahir Supply Chain dApp</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Designed to ensure transparency, integrity and halal
-                  compliance throughout the meat supply chain.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://youtu.be/jjViripLBFc?si=mpRvZui4pR1renoO"
-            target="_blank"
-            class="project-p"
-            data-scroll-class="scroll-simple"
-          >
-            <div class="p-res">
-              <iframe
-                src="https://www.youtube.com/embed/jjViripLBFc?si=w9Z-d6eW4hxOonmD"
-                title="YouTube video player"
-                frameborder="0"
-                allow="
-                  accelerometer;
-                  autoplay;
-                  clipboard-write;
-                  encrypted-media;
-                  gyroscope;
-                  picture-in-picture;
-                  web-share;
-                "
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <div class="p-content">
-              <div class="p-type">
-                <p><i class="fa-solid fa-clapperboard"></i> Video Editing</p>
-              </div>
-              <div class="p-title">
-                <p>NexGen Support Video</p>
-              </div>
-              <div class="p-desc">
-                <p>
-                  Created a short video to promote our business project for my
-                  Technopreneurship course.
-                </p>
-              </div>
-              <div class="p-arrow">
-                <i class="fa-solid fa-arrow-right-long"></i>
-              </div>
-            </div>
-          </a>
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/git/git-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/kalilinux/kalilinux-original.svg"
+                loading="lazy"
+              />
+            </li>
+          </ul>
         </div>
-      </div>
-    </div>
-    <!-- NOTE -->
-    <div class="note">
-      <div class="note-container">
-        <p>
-          My blog posts have moved to
-          <a href="./blog/blog.html">./blog/blog.html</a>. Check it out
-          <span class="note-emoji">( ˶°ㅁ°) !!</span>
-        </p>
-      </div>
-    </div>
+        <div class="skill-container scroller">
+          <ul class="skill-list scroller-inner">
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/nodered/nodered-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="./img/skills/aircrack-ng.svg"
+                alt="Aircrack-ng"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="./img/skills/APKtool.svg"
+                alt="APKtool"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="./img/skills/burpsuite.svg"
+                alt="Burp Suite"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/ruby/ruby-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/html5/html5-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/css3/css3-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/javascript/javascript-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/java/java-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="./img/skills/autopsy.webp"
+                alt="Autopsy"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/qt/qt-original.svg"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/cplusplus/cplusplus-original.svg"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- PROJECT -->
+      <section id="project" class="project">
+        <div class="project-container">
+          <div class="project-title">
+            <h2>My <span class="text-color">Projects</span></h2>
+          </div>
+          <div class="project-content">
+            <a
+              href="https://github.com/muhdsyahirk/watch-rotation"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/Watch-Rotation.webp"
+                  alt="Watch Rotation"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p><i class="fa-solid fa-robot"></i> AI & Automation</p>
+                </div>
+                <div class="p-title">
+                  <h3>Watch Rotation Automation</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    As someone who loves watches, I built a self-hosted n8n
+                    dashboard that picks my watch of the day based on weather,
+                    calendar, and rotation.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="./blog/post.html?post=proj-sentinel-cell"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/OT-Security.webp"
+                  alt="OT-Security"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-solid fa-shield-halved"></i> Network & Security
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>Operation Sentinel Cell: AI-Assisted OT SOC</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    AI-assisted OT security monitoring with Wazuh, n8n triage
+                    and a decoy PLC honeypot.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="./blog/post.html?post=proj-netmon"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/NetMon.webp"
+                  alt="NetMon"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-solid fa-shield-halved"></i> Network & Security
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>NetMon: Network Monitoring System & Analysis</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    My degree FYP! Designed to assist non-technical users to
+                    monitor their home network.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a href="#" class="project-p" data-scroll-class="scroll-simple">
+              <div class="p-res">
+                <img
+                  src="./img/projects/Forensic.webp"
+                  alt="DEF"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-solid fa-shield-halved"></i> Network & Security
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>DEF Investigation of Financial Fraud</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Simulated forensic investigation by analyzing
+                    altered/deleted files to trace attacker's footprints.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="./blog/post.html?post=proj-net-con"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/Network.webp"
+                  alt="Network"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-solid fa-shield-halved"></i> Network & Security
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>Designing & Configuring a Secure Network</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Designed a network for a fictional clinic and implemented
+                    redundancy and firewall rules.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="https://muhdsyahirk.github.io/Amir-Barbershop/"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/Amirr-Barbershop.webp"
+                  alt="Amir Barbershop"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-regular fa-window-maximize"></i> Web
+                    Development
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>Amirr Barbershop</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Created a website for my brother-in-law's barbershop
+                    business.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="https://muhdsyahirk.github.io/Mi-Noir/"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/Mi-Noir.webp"
+                  alt="Mi-Noir"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p>
+                    <i class="fa-regular fa-window-maximize"></i> Web
+                    Development
+                  </p>
+                </div>
+                <div class="p-title">
+                  <h3>Mi-Noir Website</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Collabed with my teammates to make our CTF group's website.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <a
+              href="https://github.com/muhdsyahirk/Zahir-Supply-Chain-Tracking-dApp"
+              target="_blank"
+              class="project-p"
+              data-scroll-class="scroll-simple"
+            >
+              <div class="p-res">
+                <img
+                  src="./img/projects/Blockchain.webp"
+                  alt="Halal SC"
+                  width="1072"
+                  height="603"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p><i class="fa-solid fa-link"></i> Blockchain</p>
+                </div>
+                <div class="p-title">
+                  <h3>Zahir Supply Chain dApp</h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Designed to ensure transparency, integrity and halal
+                    compliance throughout the meat supply chain.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </a>
+            <!-- Video card: the play button loads the YouTube player
+                 (script.js), the rest of the card links to YouTube (.p-link
+                 stretches over it) -->
+            <div class="project-p" data-scroll-class="scroll-simple">
+              <div class="p-res">
+                <button
+                  type="button"
+                  class="yt-lite"
+                  data-video-id="jjViripLBFc"
+                  aria-label="Play video: NexGen Support Video"
+                >
+                  <img
+                    src="https://i.ytimg.com/vi/jjViripLBFc/maxresdefault.jpg"
+                    alt=""
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <svg
+                    class="yt-lite-play"
+                    viewBox="0 0 68 48"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+                      fill="#f00"
+                    />
+                    <path d="M45 24 27 14v20" fill="#fff" />
+                  </svg>
+                </button>
+              </div>
+              <div class="p-content">
+                <div class="p-type">
+                  <p><i class="fa-solid fa-clapperboard"></i> Video Editing</p>
+                </div>
+                <div class="p-title">
+                  <h3>
+                    <a
+                      href="https://youtu.be/jjViripLBFc?si=mpRvZui4pR1renoO"
+                      target="_blank"
+                      class="p-link"
+                      >NexGen Support Video</a
+                    >
+                  </h3>
+                </div>
+                <div class="p-desc">
+                  <p>
+                    Created a short video to promote our business project for my
+                    Technopreneurship course.
+                  </p>
+                </div>
+                <div class="p-arrow">
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- LATEST WRITE-UPS (script.js adds the 3 newest posts to the list) -->
+      <section id="writeup" class="project writeup">
+        <div class="project-container">
+          <div class="writeup-content">
+            <div class="project-title writeup-heading">
+              <h2>Latest <span class="text-color">Write-Ups</span></h2>
+            </div>
+            <a class="writeup-all" href="./blog/blog.html">
+              View all posts
+              <span class="writeup-emoji"
+                >( ˶°ㅁ°) !!<i class="fa-solid fa-arrow-right-long"></i
+              ></span>
+            </a>
+            <ul class="writeup-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
     <!-- FOOTER -->
     <footer>
       <div class="footer-container">
         <p>
-          <i class="fa-regular fa-copyright"></i> 2025
+          <i class="fa-regular fa-copyright"></i>
+          <span class="footer-year">2026</span>
           <span class="text-bold">Muhd Syahir</span>. All Rights Reserved.
         </p>
         <p>Made from scratch | Icon by <span class="text-bold">Q</span></p>

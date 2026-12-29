@@ -32,7 +32,7 @@ Again as usual:
 sudo nmap -p- -sCV 192.168.11.140
 ```
 
-![Nmap Output](./img/vulnhub-dc4/Nmap-output.png)
+![Nmap Output](./img/vulnhub-dc4/Nmap-output.webp)
 
 From the scan results, I noticed that:
 
@@ -42,7 +42,7 @@ From the scan results, I noticed that:
 
 I also used [**dirb**](https://www.kali.org/tools/dirb/) and [**dirsearch**](https://www.kali.org/tools/dirsearch/) to further enumerate the website.
 
-![Dirsearch Output](./img/vulnhub-dc4/Dirsearch-output.png)
+![Dirsearch Output](./img/vulnhub-dc4/Dirsearch-output.webp)
 
 However, I didn’t find any useful information from this.
 
@@ -52,7 +52,7 @@ However, I didn’t find any useful information from this.
 
 I opened the website in the browser:
 
-![DC: 4 Website - Login](./img/vulnhub-dc4/web-login.png)
+![DC: 4 Website - Login](./img/vulnhub-dc4/web-login.webp)
 
 I tried login using default credentials such as `admin:admin`, but none worked.
 
@@ -62,21 +62,21 @@ Then I launched [**Burp Suite**](https://www.kali.org/tools/burpsuite/) and open
 
 After capturing the request, I sent it to **Intruder**:
 
-![Burp Suite - Send to Intruder](./img/vulnhub-dc4/bs2.png)
+![Burp Suite - Send to Intruder](./img/vulnhub-dc4/bs2.webp)
 
 In the password field, I inserted Burp’s payload position markers (§):
 
-![Burp Suite - Markers](./img/vulnhub-dc4/bs3.png)
+![Burp Suite - Markers](./img/vulnhub-dc4/bs3.webp)
 
 This tells Burp Intruder where to inject payloads during the brute-force attack.
 
 In the ‘Payloads’ section, I used `john.lst` as the wordlist and started the attack.
 
-![Burp Suite - Payloads](./img/vulnhub-dc4/bs4.png)
+![Burp Suite - Payloads](./img/vulnhub-dc4/bs4.webp)
 
 After some time, I got the password for admin which is ‘happy’.
 
-![Burp Suite - Admin Password](./img/vulnhub-dc4/bs5.png)
+![Burp Suite - Admin Password](./img/vulnhub-dc4/bs5.webp)
 
 ---
 
@@ -84,15 +84,15 @@ After some time, I got the password for admin which is ‘happy’.
 
 After logging in and playing around in the site, I saw that the 'Run' button executes system commands.
 
-![DC: 4 Website - Inside](./img/vulnhub-dc4/web-in.png)
+![DC: 4 Website - Inside](./img/vulnhub-dc4/web-in.webp)
 
 Then again I intercepted the request, but this time I sent it to **Repeater**.
 
-![Burp Suite - Send to Repeater](./img/vulnhub-dc4/bs6.png)
+![Burp Suite - Send to Repeater](./img/vulnhub-dc4/bs6.webp)
 
 By modifying the radio field, I saw that system commands were executed on the server.
 
-![Burp Suite - Command Execution](./img/vulnhub-dc4/bs7.png)
+![Burp Suite - Command Execution](./img/vulnhub-dc4/bs7.webp)
 
 This confirmed a **command injection** vulnerability.
 
@@ -121,7 +121,7 @@ Then, inside the radio field, I executed the following payload:
 
 Then I received the connection
 
-![Netcat Connection](./img/vulnhub-dc4/Netcat-connection.png)
+![Netcat Connection](./img/vulnhub-dc4/Netcat-connection.webp)
 
 and made it interactive terminal.
 
@@ -140,7 +140,7 @@ cd /home
 ls *
 ```
 
-![Target Home](./img/vulnhub-dc4/target-def-home.png)
+![Target Home](./img/vulnhub-dc4/target-def-home.webp)
 
 Since Jim had files and subdir, I focused my enum there. I couldn’t cat `mbox`, but I found `old-passwords.bak` in `jim/backups` folder.
 
@@ -150,13 +150,13 @@ cd backups
 cat old-passwords.bak
 ```
 
-![old-passwords.bak Output](./img/vulnhub-dc4/old-passwd.png)
+![old-passwords.bak Output](./img/vulnhub-dc4/old-passwd.webp)
 
 This file contained a list of passwords. Given that SSH was open on the machine, this means that these passwords are for SSH login.
 
 I then saved these passwords in `passwd.txt` and users (charles, jim and sam) in `user.txt`.
 
-![passwd.txt and user.txt](./img/vulnhub-dc4/bf-files.png)
+![passwd.txt and user.txt](./img/vulnhub-dc4/bf-files.webp)
 
 I used [**Hydra**](https://www.kali.org/tools/hydra/) to test them against the SSH service.
 
@@ -167,7 +167,7 @@ hydra -L user.txt -P passwd.txt ssh://192.168.11.140
 - -L → Usernames file.
 - -P → Wordlists file.
 
-![Hydra Output](./img/vulnhub-dc4/Hydra-output.png)
+![Hydra Output](./img/vulnhub-dc4/Hydra-output.webp)
 
 Then I logged in to SSH as Jim.
 
@@ -186,7 +186,7 @@ After successfully logging in to SSH as Jim, the first thing I did was check wha
 sudo -l
 ```
 
-![Jim sudo Permission](./img/vulnhub-dc4/Jim-sudo-l.png)
+![Jim sudo Permission](./img/vulnhub-dc4/Jim-sudo-l.webp)
 
 Then I `cat` the `mbox` that I previously couldn’t.
 
@@ -194,7 +194,7 @@ Then I `cat` the `mbox` that I previously couldn’t.
 cat mbox
 ```
 
-![mbox Output](./img/vulnhub-dc4/mbox-output.png)
+![mbox Output](./img/vulnhub-dc4/mbox-output.webp)
 
 This is a test email sent by root. Seeing an email immediately suggests system mail. User mailboxes are usually located in `/var/mail/USERNAME`. So I navigated there.
 
@@ -203,7 +203,7 @@ cd /var/mail
 cat jim
 ```
 
-![Jim Email](./img/vulnhub-dc4/Jim-email.png)
+![Jim Email](./img/vulnhub-dc4/Jim-email.webp)
 
 Inside this email, I found the password for Charles.
 
@@ -223,7 +223,7 @@ After switching to Charles, I checked what Charles can run with `sudo`.
 sudo -l
 ```
 
-![Charles sudo Permission](./img/vulnhub-dc4/Charles-sudo-l.png)
+![Charles sudo Permission](./img/vulnhub-dc4/Charles-sudo-l.webp)
 
 As shown here, Charles is allowed to run `teehee` as `root` without a password.
 
@@ -233,7 +233,7 @@ Since I don’t know what `teehee` is:
 /usr/bin/teehee --help
 ```
 
-![teehee --help Output](./img/vulnhub-dc4/teehee-h.png)
+![teehee --help Output](./img/vulnhub-dc4/teehee-h.webp)
 
 I found out that it behaves similarly to the `tee` command. It reads input from standard input and writes it to a file. Because `teehee` can be executed as root, this means that I can write something to any file on the system with root privileges.
 
@@ -249,7 +249,7 @@ echo "newuser::0:0:::/bin/bash" | sudo teehee -a /etc/passwd
 - /bin/bash → Full shell.
 - -a → append the echo text to `/etc/passwd`.
 
-![newuser in /etc/passwd](./img/vulnhub-dc4/newuser.png)
+![newuser in /etc/passwd](./img/vulnhub-dc4/newuser.webp)
 
 (Note) `/etc/passwd` format:
 
@@ -263,7 +263,7 @@ I then switched to the new user.
 su newuser
 ```
 
-![Switching to newuser](./img/vulnhub-dc4/su-newuser.png)
+![Switching to newuser](./img/vulnhub-dc4/su-newuser.webp)
 
 ---
 
@@ -276,7 +276,7 @@ cd /root
 cat flag.txt
 ```
 
-![Flag](./img/vulnhub-dc4/flag.png)
+![Flag](./img/vulnhub-dc4/flag.webp)
 
 Bomba! Settleee.
 

@@ -171,7 +171,7 @@ terminalInput.addEventListener("keydown", (e) => {
 
     if (command === "help") {
       terminalOutput.textContent =
-        "Use 'find' to search/filter posts. Type 'find -h' for more information.\n\nAvailable commands:\nfind\tSearch or filter posts\nls\tList directory contents\ncat\tConcat files to stdout\nwhoami\tPrint effective user name\npwd\tPrint name of current dir\nclear\tClear terminal screen";
+        "Use 'find' to search/filter posts.\nType 'find -h' for more information.\n\nAvailable commands:\nfind\tSearch or filter posts\nls\tList directory contents\ncat\tConcat files to stdout\nwhoami\tPrint effective user name\npwd\tPrint name of current dir\nclear\tClear terminal screen";
       return;
     } else if (command === "whoami") {
       terminalOutput.textContent = "recruiter? visitor? stalker?";
@@ -263,10 +263,13 @@ function searchPosts(searchQuery) {
     document.querySelector(".blog-posts").innerHTML = `
     <div class="blog-post-no-matching">
     <i class="fa-solid fa-search"></i>
-    <p>No posts found matching: <span style="color: var(--red);">"${searchQuery}"</span></p>
+    <p>No posts found matching: <span style="color: var(--red);"></span></p>
     <p>Try different keywords or type 'find all' to list all posts.</p>
     </div>
     `;
+    // Typed text goes in as plain text, never as HTML
+    document.querySelector(".blog-post-no-matching span").textContent =
+      `"${searchQuery}"`;
   }
 
   return results.length;

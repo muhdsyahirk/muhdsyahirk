@@ -25,7 +25,7 @@ nmap -T4 -p- 10.49.145.178
 sudo nmap -sCV -p 22,80 10.49.145.178
 ```
 
-![Nmap Output](./img/thm-picklerick/Nmap-output.png)
+![Nmap Output](./img/thm-picklerick/Nmap-output.webp)
 
 From the scan result, I noticed that:
 
@@ -34,7 +34,7 @@ From the scan result, I noticed that:
 
 As usual, I browsed the site first.
 
-![Pickle Rick: Website](./img/thm-picklerick/web.png)
+![Pickle Rick: Website](./img/thm-picklerick/web.webp)
 
 The webpage stated that:
 
@@ -57,7 +57,7 @@ I used [**Dirsearch**](https://www.kali.org/tools/dirsearch/) to enumerate direc
 dirsearch -u http://10.48.159.183
 ```
 
-![Dirsearch Output](./img/thm-picklerick/dirsearch-output.png)
+![Dirsearch Output](./img/thm-picklerick/dirsearch-output.webp)
 
 First, I accessed `robots.txt`.
 
@@ -81,7 +81,7 @@ Inside, I found a 'Command Panel', which allows command execution.
 
 I typed `ls`:
 
-![Pickel Rick: Website Command Panel](./img/thm-picklerick/web-cmd.png)
+![Pickel Rick: Website Command Panel](./img/thm-picklerick/web-cmd.webp)
 
 When I typed `cat Sup3rS3cretPickl3Ingred.txt`, it returned:
 
