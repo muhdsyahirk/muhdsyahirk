@@ -4,9 +4,9 @@
      700px   phones: menu button, photo above the text, one-column timeline,
              one project card per row
      930px   small tablets: blog terminal hidden, footer stacked, skills
-             spacing
-     1100px  tablets and small laptops: project and note spacing, blog cards
-             shrink to fit
+             and write-ups spacing
+     1100px  tablets and small laptops: project and write-ups spacing,
+             write-ups heading above the list, blog cards shrink to fit
      1450px  blog posts in one column instead of two
    ========================================================================= */
 :root {
@@ -646,7 +646,7 @@ nav {
   /* Black and white, in colour when pointed at */
   img {
     width: clamp(80px, 7.5vw, 140px);
-    filter: grayscale(1);
+    /* filter: grayscale(1); */
     transition: filter 0.3s;
 
     &:hover {
@@ -836,8 +836,10 @@ nav {
     margin-right: 0.25em;
   }
 }
+/* Titles stop growing at 22px. At 23px, the NetMon title needed 3 lines
+   on screens 1729px and wider, while the titles beside it needed 1 or 2 */
 .p-title h3 {
-  font-size: clamp(18px, 1.3vw, 23px);
+  font-size: clamp(18px, 1.3vw, 22px);
   font-weight: bold;
   line-height: 1.3;
 }
@@ -899,33 +901,146 @@ nav {
 }
 
 /* =========================================================================
-   NOTE
+   LATEST WRITE-UPS
+   It uses the project section's classes, so it gets the same card sizes
+   and the same space below it
    ========================================================================= */
-.note {
-  display: flex;
-  justify-content: center;
+/* As far below the project cards as the projects are below the skills */
+.writeup .project-container {
+  margin-top: 35px;
 }
-.note-container {
-  margin: 0 0 var(--section-space);
+/* One row of project cards wide (3 cards, 2 on tablets, the nav bar width
+   on phones), so its edges line up with the cards. On laptops, the
+   heading is one card wide and the list starts under the second card */
+.writeup-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--card-width));
+  grid-template-rows: auto 1fr;
+  column-gap: var(--card-gap);
+  justify-content: center;
+  width: 100%;
+  max-width: calc(3 * var(--card-width) + 2 * var(--card-gap) + 1px);
+}
+.writeup-heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+.writeup-all {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+  margin-top: 14px;
   color: var(--white);
-  font-size: clamp(20px, 2vw, 28px);
-  text-align: center;
+  font-size: clamp(15px, 1.1vw, 19px);
+  text-decoration: none;
+  transition: color 0.3s;
 
-  a {
+  i {
+    margin-left: 0.4em;
+    transition: transform 0.3s;
+  }
+  &:hover {
     color: var(--red);
-    transition: color 0.3s;
 
-    &:hover {
-      color: var(--white);
+    i {
+      transform: translateX(4px);
     }
   }
 }
-.note-emoji {
+/* The face and the arrow stay together on one line */
+.writeup-emoji {
   white-space: nowrap;
 }
+/* The posts, with lines as thin as the nav bar's outline between them */
+.writeup-list {
+  grid-column: 2 / -1;
+  grid-row: 1 / -1;
+  list-style: none;
+
+  li:first-child a {
+    border-top: 0.2px solid var(--grey);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: clamp(16px, 2vw, 32px);
+    padding: clamp(16px, 1.4vw, 24px) 0;
+    border-bottom: 0.2px solid var(--grey);
+    color: var(--white);
+    text-decoration: none;
+  }
+  a:hover {
+    .writeup-title,
+    .writeup-arrow {
+      color: var(--red);
+    }
+    .writeup-arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+/* Same sizes as the project card's text */
+.writeup-date {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--grey);
+  font-family: var(--mono);
+  font-size: clamp(13px, 0.9vw, 16px);
+}
+.writeup-title {
+  display: block;
+  font-size: clamp(18px, 1.3vw, 22px);
+  font-weight: bold;
+  line-height: 1.3;
+  transition: color 0.3s;
+}
+.writeup-desc {
+  display: block;
+  margin-top: 6px;
+  color: var(--grey);
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.5;
+}
+.writeup-arrow {
+  color: var(--grey);
+  font-size: clamp(15px, 1.1vw, 19px);
+  transition:
+    color 0.3s,
+    transform 0.3s;
+}
+/* Tablets and phones: the heading, the link, then the list. The heading
+   and link are centred like the other sections' headings. The projects
+   keep more space below them here than the gap above the projects, so the
+   margin is negative to pull it back */
 @media (max-width: 1100px) {
-  .note-container {
-    margin: 0 15vw 8vw;
+  .writeup .project-container {
+    margin-top: calc(35px - 6.5vw);
+  }
+  .writeup-content {
+    grid-template-rows: none;
+  }
+  .writeup-heading,
+  .writeup-all,
+  .writeup-list {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .writeup-heading {
+    text-align: center;
+  }
+  .writeup-all {
+    justify-self: center;
+  }
+  /* The same gap as between the projects heading and the cards */
+  .writeup-list {
+    margin-top: var(--gap);
+  }
+}
+@media (max-width: 930px) {
+  .writeup .project-container {
+    margin-top: 1.5vw;
   }
 }
 

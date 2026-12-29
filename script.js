@@ -140,6 +140,54 @@ ytButtons.forEach((button) => {
   });
 });
 
+// LATEST WRITE-UPS (the 3 newest blog posts, on the homepage only)
+const writeupList = document.querySelector(".writeup-list");
+if (writeupList) loadWriteups();
+
+async function loadWriteups() {
+  try {
+    const response = await fetch("./blog/posts.json");
+    const posts = await response.json();
+
+    posts
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 3)
+      .forEach((post) => writeupList.appendChild(createWriteup(post)));
+  } catch (error) {
+    console.error("Error loading posts:", error);
+  }
+}
+
+// One row: date and read time, title, description, arrow
+function createWriteup(post) {
+  // Read as a local date, so every visitor sees the same day
+  const date = new Date(`${post.date}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  const item = document.createElement("li");
+  item.innerHTML = `
+    <a href="./blog/post.html?post=${encodeURIComponent(post.slug)}">
+      <span>
+        <span class="writeup-date"></span>
+        <span class="writeup-title"></span>
+        <span class="writeup-desc"></span>
+      </span>
+      <span class="writeup-arrow">
+        <i class="fa-solid fa-arrow-right-long"></i>
+      </span>
+    </a>
+  `;
+  // Text goes in as text, never as HTML
+  item.querySelector(".writeup-date").textContent =
+    `${date} · ${post.read} read`;
+  item.querySelector(".writeup-title").textContent = post.title;
+  item.querySelector(".writeup-desc").textContent = post.description;
+  return item;
+}
+
 // FOOTER YEAR
 const footerYears = document.querySelectorAll(".footer-year");
 footerYears.forEach((year) => {
