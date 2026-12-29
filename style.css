@@ -643,21 +643,8 @@ nav {
   gap: var(--logo-gap);
   list-style: none;
 
-  /* Black and white, in colour when pointed at */
   img {
     width: clamp(80px, 7.5vw, 140px);
-    /* filter: grayscale(1); */
-    transition: filter 0.3s;
-
-    &:hover {
-      filter: none;
-    }
-  }
-}
-/* Touch screens can't point, so the logos are in colour there */
-@media (hover: none) {
-  .skill-list img {
-    filter: none;
   }
 }
 /* Moving rows. script.js adds data-animated (unless the visitor turned on

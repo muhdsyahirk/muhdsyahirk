@@ -32,7 +32,7 @@ For this demonstration, I’m using my Kali Linux VM as the attacking machine an
 
 ![Lab Setup](./img/pers-how-to-hack-someone/Lab.webp)
 
-One more thing, I will be performing these attacks to the victim within the same network. If you need to gain access to the victim’s network, then check out my [previous post](./mini-blog.html?post=two). For hacking someone in a different network, it’s a little bit complicated, and it won’t be covered here.
+One more thing, I will be performing these attacks to the victim within the same network. If you need to gain access to the victim’s network, then check out my [previous post](./post.html?post=steal-wifi). For hacking someone in a different network, it’s a little bit complicated, and it won’t be covered here.
 
 ---
 
